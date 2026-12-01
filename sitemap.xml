@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://swiftcam.uk/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://swiftcam.uk/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://swiftcam.uk/cctv-installation-london/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://swiftcam.uk/intercom-door-entry-london/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://swiftcam.uk/access-control-london/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://swiftcam.uk/alarm-installation-london/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://swiftcam.uk/wifi-networking-london/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://swiftcam.uk/landlords-hmo-security/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://swiftcam.uk/areas/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

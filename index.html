@@ -196,7 +196,7 @@ input,select,textarea{font:16px Figtree,sans-serif;padding:13px 14px;border-radi
 .big-note{margin-top:16px;font-size:14px;color:#a9c4e6}
 /* footer */
 footer{background:var(--navy);color:#c3d6ef;padding:48px 0 36px}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:28px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:28px}
 footer img{height:54px;width:auto}
 footer h3{color:#fff;font-size:20px;margin-bottom:10px}
 footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
@@ -488,7 +488,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddin
 <footer><div class="wrap">
 <div><img src="img/logo-white.png" alt="Swift Cam Limited"><p style="margin-top:14px">CCTV, intercom, access control, alarms, Wi‑Fi and networks for buildings of every size, across London and beyond.</p></div>
 <div><h3>Contact</h3><p><a href="tel:+442036331911">020 3633 1911</a><br><a href="https://wa.me/447359356804" data-wa>WhatsApp 07359 356 804</a><br><a href="mailto:sales@swiftcam.uk">sales@swiftcam.uk</a><br>London E5</p></div>
-<div><h3>Pages</h3><p><a href="#services">Services</a><br><a href="#gallery">Gallery</a><br><a href="#about">About</a><br><a href="#quote">Get your price</a></p></div>
+<div><h3>Services</h3><p><a href="/cctv-installation-london/">CCTV installation</a><br><a href="/intercom-door-entry-london/">Intercom and door entry</a><br><a href="/access-control-london/">Access control</a><br><a href="/alarm-installation-london/">Ajax alarms</a><br><a href="/wifi-networking-london/">Wi‑Fi and networking</a><br><a href="/landlords-hmo-security/">Landlords and HMOs</a></p></div>
+<div><h3>Pages</h3><p><a href="#services">Services</a><br><a href="#gallery">Gallery</a><br><a href="#about">About</a><br><a href="/areas/">Areas we cover</a><br><a href="#quote">Get your price</a></p></div>
 <p class="legal">Swift Cam Ltd · Registered in England and Wales, company no. 15638230 · VAT no. 466810670</p>
 </div></footer>
 
@@ -529,8 +530,9 @@ const SVC=[
 ['net','Networking','Structured cabling and network infrastructure for new builds and refurbishments.',['Data points and first fix cabling','Rack and wall cabinets, patch panels and PoE switches','Backbone cabling between floors and buildings']],
 ['key','Access control','Fob, card and keypad entry for every door that needs it.',['Communal entrances, bin stores, bike rooms and car parks','Mag locks, exit and break-glass buttons','Multi-door controllers that grow with the building']],
 ['fix','Repairs and call-outs','Faults on CCTV, door entry and Wi‑Fi systems, including ones we didn\'t fit.',['Fault finding and repairs','Password resets and app access','Upgrades to older systems']]];
-document.getElementById('svcCards').innerHTML=SVC.slice(0,6).map(s=>`<div class="card">${scene(s[0])}<h3>${s[1]}</h3><p>${s[2]}</p><a href="#services" style="font-weight:700;color:var(--blue);margin-top:auto">Read more</a></div>`).join('');
-document.getElementById('svcList').innerHTML=SVC.map(s=>`<div class="svc"><div><div class="card" style="padding:0;background:none;border:0"><div class="ic">${ic(s[0])}</div></div><h2 style="margin-top:14px">${s[1]}</h2></div><div><p class="lead" style="margin-top:0">${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+const SVCURL={cctv:'/cctv-installation-london/',door:'/intercom-door-entry-london/',alarm:'/alarm-installation-london/',wifi:'/wifi-networking-london/',net:'/wifi-networking-london/',key:'/access-control-london/'};
+document.getElementById('svcCards').innerHTML=SVC.slice(0,6).map(s=>`<div class="card">${scene(s[0])}<h3>${s[1]}</h3><p>${s[2]}</p><a href="${SVCURL[s[0]]||'#services'}" style="font-weight:700;color:var(--blue);margin-top:auto">More about ${s[1].toLowerCase().replace('cctv','CCTV').replace('wi‑fi','Wi‑Fi')}</a></div>`).join('');
+document.getElementById('svcList').innerHTML=SVC.map(s=>`<div class="svc"><div><div class="card" style="padding:0;background:none;border:0"><div class="ic">${ic(s[0])}</div></div><h2 style="margin-top:14px">${s[1]}</h2></div><div><p class="lead" style="margin-top:0">${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul>${SVCURL[s[0]]?`<p style="margin-top:14px"><a href="${SVCURL[s[0]]}" style="font-weight:700;color:var(--blue)">More about ${s[1].toLowerCase().replace('cctv','CCTV').replace('wi‑fi','Wi‑Fi')}</a></p>`:''}</div></div>`).join('');
 
 
 const WHY=[['hik','Hikvision Gold Partner','Direct access to Hikvision support and the full product range, from single cameras to enterprise systems.'],
