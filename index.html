@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swift Cam Limited</title>
+<meta name="description" content="CCTV, intercom, door entry, Ajax alarms, Wi‑Fi and networking installed across London and the surrounding areas. Get an instant price estimate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: a confident London installer: direct, practical, proud of tidy work
+   IDEA: an engineer's site plan: one building, every system drawn onto it
+   PICTURE: a cut-away block of flats with camera cones, door panel, Wi‑Fi rings and the comms cabinet
+   COLOUR and TYPE: logo navy and logo blue in full-bleed fields, white reading bands, one sky-blue accent; Zilla Slab echoes the slab SCL mark, Figtree for text
+   LAYOUT: sticky navy bar, hero with plan, sliding logo rails, services, steps, calculator, footer; views switch by #hash */
+:root{color-scheme:light dark;
+--navy:#0a1f44;--deep:#0d2b5e;--blue:#2f86d0;--sky:#4cc3ff;--mist:#cfe3f7;
+--bg:light-dark(#ffffff,#081833);--panel:light-dark(#f1f6fc,#0e2448);--ink:light-dark(#0c1f3d,#e6eefa);--muted:light-dark(#4a5f7d,#a9bbd6);--line:light-dark(#d5e3f2,#1f3a66);--tile:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(38px,5.4vw,60px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:24px}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(44px,6vw,88px) 0}
+.lead{font-size:19px;color:var(--muted);max-width:60ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 17px Figtree,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-main{background:var(--sky);color:#06213f}.btn-main:hover{background:#7dd5ff}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}.btn-ghost:hover{border-color:#fff}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:#2272b5}
+.btn-line{border-color:var(--line);color:var(--ink);background:transparent}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.top .brand img{height:46px;width:auto;display:block}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{color:#cfe0f5;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}
+.nav a:hover,.nav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.08)}
+.top .btn{min-height:44px;padding:0 20px;font-size:16px}
+.menu{display:none;margin-left:auto;background:none;border:0;color:#fff;min-height:44px;min-width:44px;font-size:26px;cursor:pointer}
+@media(max-width:900px){.menu{display:block}.nav{display:none;position:absolute;left:0;right:0;top:72px;background:var(--navy);flex-direction:column;padding:8px max(5vw,16px) 16px}.nav.open{display:flex}.top .btn{display:none}}
+/* hero */
+.hero{background:var(--deep);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
+.hero .kicker{color:var(--sky);font-weight:600;margin-bottom:14px}
+.hero .lead{color:#c3d6ef}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:#c3d6ef;font-size:15px}
+.hero .facts span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sky);margin-right:8px;vertical-align:1px}
+.plan{position:relative;aspect-ratio:600/520;width:100%}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.plan{max-width:560px}}
+/* rails */
+.rail{overflow:hidden;padding:26px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:18px;width:max-content;animation:slide 48s linear infinite}
+.rail:hover .track{animation-play-state:paused}
+.tile{flex:none;width:200px;height:92px;background:var(--tile);border-radius:14px;display:grid;place-items:center;padding:16px 20px;border:1px solid #dbe6f3}
+.tile img{max-width:100%;max-height:56px;display:block}
+.tile b{font:700 20px "Zilla Slab",serif;color:#24456f;text-align:center;line-height:1.1}
+@keyframes slide{to{transform:translateX(calc(-50% - 9px))}}
+.clients{background:var(--blue);color:#fff}
+.clients .label{font-weight:600;padding-top:30px;color:#e2f0fc}
+.brands{background:var(--panel)}
+.brands .label{font-weight:600;padding-top:30px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;padding:0 16px}.track [aria-hidden]{display:none}html{scroll-behavior:auto}}
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.card .ic{width:54px;height:54px;border-radius:14px;background:var(--navy);display:grid;place-items:center}
+.card .ic svg{width:30px;height:30px}
+.card p{color:var(--muted)}
+.card ul{margin:4px 0 0;padding-left:20px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px;margin-top:36px;counter-reset:s}
+.step{border-top:3px solid var(--blue);padding-top:18px}
+.step h3{font-size:22px;margin-bottom:8px}.step h3::before{counter-increment:s;content:counter(s) ". ";color:var(--blue)}
+.step p{color:var(--muted)}
+.cta-band{background:var(--navy);color:#fff}
+.cta-band .wrap{display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta-band p{color:#c3d6ef;margin-top:10px;max-width:56ch}
+
+.proj{background:var(--deep);color:#fff}
+.proj .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.pcard{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:28px;background:rgba(255,255,255,.04)}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;margin:30px 0 8px}
+.counts div{border-top:2px solid rgba(255,255,255,.2);padding-top:14px}
+.counts .n{display:block;font:700 clamp(48px,7vw,76px)/1 "Zilla Slab",serif;color:var(--sky);font-variant-numeric:tabular-nums}
+.counts .u{font-weight:700;font-size:18px}
+.pcard .u{font-weight:700;font-size:21px;font-family:"Zilla Slab",serif}
+.pcard .n{font:700 clamp(46px,6vw,64px)/1 "Zilla Slab",serif;color:var(--sky)}
+.pcard .u{font-weight:700;font-size:19px;margin-top:6px}
+.pcard p{color:#c3d6ef;margin-top:10px}
+.sect{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.sect span{border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600;background:var(--panel)}
+.why{background:var(--panel)}
+.why .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.wcard{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px}
+.wcard h3{font-size:22px;margin:14px 0 6px}.wcard p{color:var(--muted)}
+.wcard .ic{width:48px;height:48px;border-radius:12px;background:var(--blue);display:grid;place-items:center}.wcard .ic svg{width:26px;height:26px}
+.cb{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;max-width:520px}
+.cb input{flex:1 1 220px;background:#fff;color:#0c1f3d;border-color:transparent}
+.cb .msg{flex-basis:100%;color:#c3d6ef;font-size:15px;min-height:1.3em}
+.scene{aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin:-8px -8px 6px;background:#0d2b5e}
+.scene svg{width:100%;height:100%;display:block}
+.scene.sir{display:grid;place-items:center;background:#123d78}.scene.sir img{height:86%;width:auto}
+.feat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:30px}
+.feat img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;min-height:260px}
+.feat .side{display:grid;gap:18px;grid-template-rows:auto 1fr}
+.feat .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.feat .box ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.feat .nums{display:flex;gap:28px;flex-wrap:wrap;margin-top:6px}
+.feat .nums b{display:block;font:700 44px/1 "Zilla Slab",serif;color:var(--blue)}
+.feat .nums span{font-weight:600;color:var(--muted)}
+@media(max-width:820px){.feat{grid-template-columns:1fr}}
+/* pages */
+.view{display:none}.view.on{display:block}
+.pagehead{background:var(--deep);color:#fff;padding:clamp(40px,5vw,72px) 0}
+.pagehead .lead{color:#c3d6ef}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.svc{padding:34px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px}
+.svc:last-child{border-bottom:0}
+.svc p{color:var(--muted)}.svc ul{margin:10px 0 0;padding-left:20px}
+@media(max-width:720px){.svc{grid-template-columns:1fr;gap:10px}}
+.ph{aspect-ratio:4/3;border-radius:16px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px;font-weight:600}
+.ph svg{width:44px;height:44px;display:block;margin:0 auto 10px}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.facts-list{display:grid;gap:14px;margin-top:22px}
+.facts-list div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.facts-list b{display:block;font-size:15px;color:var(--muted);font-weight:600}
+.facts-list span{font-size:19px;font-weight:700}
+/* forms */
+form,.q{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600}
+input,select,textarea{font:16px Figtree,sans-serif;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:48px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+/* quote */
+.qwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.qwrap{grid-template-columns:1fr}}
+.qbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px)}
+.prog{display:flex;gap:6px;margin-bottom:22px}.prog i{flex:1;height:6px;border-radius:6px;background:var(--line)}.prog i.done{background:var(--blue)}
+#qstep h3{margin-bottom:8px}#qstep .hint{color:var(--muted);margin-bottom:18px}.qstep .hint{color:var(--muted);margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;flex-direction:column;gap:3px;min-height:64px;justify-content:center;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.opt small{font-weight:500;color:var(--muted);font-size:14px}
+.opt input:checked+span{border-color:var(--blue);background:light-dark(#e6f2fc,#123663)}
+.opt input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.num{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.num:last-child{border-bottom:0}
+.num .t{font-weight:600}.num .t small{display:block;font-weight:500;color:var(--muted);font-size:14px}
+.stepper{display:flex;align-items:center;gap:4px;flex:none}
+.stepper button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.stepper input{width:64px;text-align:center;min-height:44px;padding:8px}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.err{color:light-dark(#b3261e,#ff9a8f);font-weight:600;min-height:1.4em}
+.est{position:sticky;top:92px;background:var(--navy);color:#fff;border-radius:22px;padding:clamp(22px,3vw,32px)}
+.est .lbl{color:#a9c4e6;font-weight:600}
+.est .big{font:700 clamp(36px,5vw,52px)/1.05 "Zilla Slab",serif;margin:8px 0 4px;white-space:nowrap}
+.est .vat{color:#a9c4e6;font-size:15px}
+.est ul{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.est li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.est li span:last-child{white-space:nowrap;color:#cfe0f5}
+.est .empty{color:#a9c4e6;margin-top:16px}
+.toggle{display:flex;gap:6px;margin-top:14px}
+.toggle button{flex:1;min-height:40px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:600 15px Figtree,sans-serif;cursor:pointer}
+.toggle button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.big-note{margin-top:16px;font-size:14px;color:#a9c4e6}
+/* footer */
+footer{background:var(--navy);color:#c3d6ef;padding:48px 0 36px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:28px}
+footer img{height:54px;width:auto}
+footer h3{color:#fff;font-size:20px;margin-bottom:10px}
+footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:14px;color:#8fa9cc}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.wa svg{width:32px;height:32px}
+/* gallery collage */
+.gfeat{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px;margin-top:8px}
+.gfeat figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:var(--navy);min-height:240px}
+.gfeat img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.gfeat figure:hover img{transform:scale(1.04)}
+.gfeat figcaption{position:absolute;inset:auto 0 0 0;padding:44px 18px 16px;color:#fff;font-size:14.5px;line-height:1.4;background:linear-gradient(transparent,rgba(6,18,42,.88))}
+.gfeat figcaption b{display:block;font-family:'Zilla Slab',serif;font-size:21px;margin-bottom:2px}
+@media(max-width:820px){.gfeat{grid-template-columns:1fr}.gfeat figure{min-height:220px}}
+.ghead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin:54px 0 18px}
+.ghead h2{margin:0}.ghead p{margin:6px 0 0;color:var(--muted)}
+.gchips{display:flex;flex-wrap:wrap;gap:8px}
+.gchips button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:.2s}
+.gchips button span{opacity:.55;font-weight:500;margin-left:4px}
+.gchips button:hover{border-color:var(--blue)}
+.gchips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.gchips button.wip[aria-pressed=true]{background:#f4a62a;border-color:#f4a62a;color:#1b1300}
+.board{position:relative;border-radius:26px;padding:clamp(16px,3vw,34px);background-color:light-dark(#eef4fb,#0b1d3d);background-image:linear-gradient(light-dark(rgba(47,134,208,.09),rgba(76,195,255,.07)) 1px,transparent 1px),linear-gradient(90deg,light-dark(rgba(47,134,208,.09),rgba(76,195,255,.07)) 1px,transparent 1px);background-size:28px 28px}
+.collage{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:8px;grid-auto-flow:dense;gap:16px 20px}
+.pc{--rot:0deg;position:relative;margin:0;padding:7px;background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(10,31,68,.12),0 10px 24px -8px rgba(10,31,68,.35);transform:rotate(var(--rot));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;cursor:zoom-in;opacity:0;animation:phin .6s ease forwards;outline:none}
+.pc:hover,.pc:focus-visible{transform:rotate(0) scale(1.035);z-index:3;box-shadow:0 2px 4px rgba(10,31,68,.15),0 22px 40px -10px rgba(10,31,68,.5)}
+.pc:focus-visible{box-shadow:0 0 0 3px var(--sky),0 22px 40px -10px rgba(10,31,68,.5)}
+.pc{align-self:stretch;min-height:0}.pc img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:cover;display:block;border-radius:2px;background:#dfe8f3}.pc.round img{inset:0;width:100%;height:100%}
+.pc .cap{position:absolute;left:7px;right:7px;bottom:7px;padding:30px 12px 10px;color:#fff;font-size:13px;line-height:1.35;background:linear-gradient(transparent,rgba(6,18,42,.86));border-radius:0 0 2px 2px;opacity:0;transform:translateY(6px);transition:.3s}
+.pc:hover .cap,.pc:focus-visible .cap,.pc.hero .cap{opacity:1;transform:none}
+.pc.hero .cap{font-size:15px;padding:44px 16px 14px}
+.pc .tag{position:absolute;top:16px;right:16px;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:4px 9px;border-radius:999px;background:#f4a62a;color:#1b1300;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.pc.tape::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(207,227,247,.75);border-left:1px dashed rgba(47,134,208,.35);border-right:1px dashed rgba(47,134,208,.35);z-index:2;backdrop-filter:blur(1px)}
+.pc.pin::after{content:"";position:absolute;top:-6px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7fd6ff,var(--blue) 55%,var(--deep));box-shadow:0 3px 5px rgba(0,0,0,.35);z-index:2}
+.pc.round{padding:0;border-radius:50%;border:7px solid #fff;overflow:hidden}.pc.round img{border-radius:50%}.pc.round .cap{left:0;right:0;bottom:0;text-align:center;padding:30px 22% 26px}
+.s-hp{grid-column:span 6}.s-hs{grid-column:span 6}.s-t{grid-column:span 3}.s-p{grid-column:span 3}.s-s{grid-column:span 3}.s-l{grid-column:span 6}.s-w{grid-column:span 6}
+@media(max-width:1000px){.collage{grid-template-columns:repeat(8,1fr);grid-auto-rows:8px;gap:14px 16px}.s-hp{grid-column:span 4}.s-hs{grid-column:span 4}.s-t{grid-column:span 2}.s-p{grid-column:span 2}.s-s{grid-column:span 2}.s-l{grid-column:span 4}.s-w{grid-column:span 4}}
+@media(max-width:600px){.collage{grid-template-columns:repeat(4,1fr);grid-auto-rows:8px;gap:10px 12px}.s-hp{grid-column:span 4}.s-hs{grid-column:span 4}.s-t{grid-column:span 2}.s-p{grid-column:span 2}.s-s{grid-column:span 2}.s-l{grid-column:span 2}.s-w{grid-column:span 4}.pc{padding:5px}.pc .tag{top:11px;right:11px;font-size:10.5px}.pc img{inset:5px;width:calc(100% - 10px);height:calc(100% - 10px)}.pc.tape::before{width:60px;height:18px}.pc .cap{left:5px;right:5px;bottom:5px}.pc.round{border-width:5px}}
+@media(hover:none){.pc.s-hp .cap,.pc.s-hs .cap,.pc.s-w .cap{opacity:1;transform:none}}
+@keyframes phin{from{opacity:0;transform:translateY(14px) rotate(var(--rot))}to{opacity:1;transform:rotate(var(--rot))}}
+.gmore{display:flex;justify-content:center;margin-top:28px}
+.gempty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(4,12,30,.93);padding:24px}
+.lb.open{display:flex}
+.lb figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center}
+.lb img{max-width:100%;max-height:calc(100vh - 150px);border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:block}
+.lb figcaption{color:#e6eefa;margin-top:14px;text-align:center;font-size:15.5px;max-width:720px}
+.lb figcaption small{display:block;color:#9fb6d8;margin-top:4px;font-size:13px}
+.lb button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%;margin-top:-26px}.lb .nx{right:18px;top:50%;margin-top:-26px}
+@media(max-width:600px){.lb{padding:12px}.lb .pv,.lb .nx{top:auto;bottom:14px;margin:0}.lb img{max-height:calc(100vh - 190px)}}
+@media(prefers-reduced-motion:reduce){.pc{animation:none;opacity:1}.pc,.pc .cap,.gfeat img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="#home" aria-label="Swift Cam Limited home"><img src="img/logo-white.png" alt="Swift Cam Limited"></a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu">&#9776;</button>
+<nav class="nav" id="nav">
+<a href="#home">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+<a class="btn btn-main" href="#quote">Get your price</a>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+<div class="hero"><div class="wrap">
+<div>
+<p class="kicker">Security and network systems across London and beyond</p>
+<h1>Security systems for every property, big or small</h1>
+<p class="lead">We design, install and support CCTV, intercom and door entry, access control, alarms, Wi‑Fi and networks for homeowners, landlords, businesses, property managers and developers. Every job gets the same care, whatever its size.</p>
+<div class="cta"><a class="btn btn-main" href="#quote">Get your price in 2 minutes</a><a class="btn btn-ghost" href="https://wa.me/447359356804" data-wa>WhatsApp us</a></div>
+<div class="facts"><span>Hikvision Gold Partner</span><span>Homes, businesses and large buildings</span><span>No monthly contracts</span></div>
+</div>
+<div class="plan" role="img" aria-label="Drawing of a five-storey building fitted with turret CCTV cameras, a door entry panel, indoor stations and ceiling Wi‑Fi on each floor, a mobile signal booster and a network cabinet">
+<svg viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="cone" x1="0" x2="1"><stop offset="0" stop-color="#4cc3ff" stop-opacity=".5"/><stop offset="1" stop-color="#4cc3ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="cone2" x1="1" x2="0"><stop offset="0" stop-color="#4cc3ff" stop-opacity=".5"/><stop offset="1" stop-color="#4cc3ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="coned" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cc3ff" stop-opacity=".45"/><stop offset="1" stop-color="#4cc3ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4d92"/><stop offset="1" stop-color="#133769"/></linearGradient>
+<radialGradient id="ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d8ea"/></radialGradient>
+<g id="win"><rect width="40" height="48" rx="3" fill="#0a1f44"/><rect x="3" y="3" width="34" height="42" rx="2" fill="#1f5aa6"/><path d="M3 3h34L3 45z" fill="#2f86d0" opacity=".45"/><rect x="18.5" y="3" width="3" height="42" fill="#0a1f44"/></g>
+<g id="ap"><rect x="-15" y="0" width="30" height="6" rx="3" fill="#fff"/><path d="M-12 12a16 11 0 0 0 24 0M-20 18a26 18 0 0 0 40 0M-28 24a36 25 0 0 0 56 0" fill="none" stroke="#4cc3ff" stroke-width="2.4" stroke-linecap="round"/></g>
+<g id="ist"><rect width="22" height="30" rx="3" fill="#0a1f44" stroke="#9fb8d8" stroke-width="1.5"/><rect x="3" y="3" width="16" height="20" rx="1.5" fill="#4cc3ff"/><circle cx="11" cy="26.5" r="1.6" fill="#9fb8d8"/></g>
+<g id="tur"><rect x="-3" y="-11" width="7" height="22" rx="2" fill="#9fb8d8"/><rect x="3" y="-3" width="10" height="6" fill="#cfe3f7"/><circle cx="24" cy="0" r="14" fill="url(#ball)"/><path d="M10 0a14 14 0 0 1 28 0" fill="#e6eefa"/><circle cx="30" cy="2" r="7.5" fill="#0a1f44"/><circle cx="31.5" cy="2" r="3.4" fill="#2f86d0"/><circle cx="32.5" cy="0.8" r="1.2" fill="#fff"/></g>
+</defs>
+<ellipse cx="300" cy="474" rx="292" ry="18" fill="#081833" opacity=".5"/>
+<rect x="120" y="80" width="360" height="380" fill="url(#wall)"/><rect x="114" y="70" width="372" height="12" rx="2" fill="#0f3366"/><rect x="468" y="80" width="12" height="380" fill="#0f3366"/>
+<line x1="120" y1="156" x2="480" y2="156" stroke="#0f3366" stroke-width="3"/>
+<line x1="120" y1="232" x2="480" y2="232" stroke="#0f3366" stroke-width="3"/>
+<line x1="120" y1="308" x2="480" y2="308" stroke="#0f3366" stroke-width="3"/>
+<line x1="120" y1="384" x2="480" y2="384" stroke="#0f3366" stroke-width="3"/>
+<use href="#win" x="140" y="96"/>
+<use href="#win" x="190" y="96"/>
+<use href="#win" x="370" y="96"/>
+<use href="#win" x="420" y="96"/>
+<use href="#ist" x="244" y="104"/>
+<use href="#ap" x="320" y="83"/>
+<use href="#win" x="140" y="172"/>
+<use href="#win" x="190" y="172"/>
+<use href="#win" x="370" y="172"/>
+<use href="#win" x="420" y="172"/>
+<use href="#ist" x="244" y="180"/>
+<use href="#ap" x="320" y="159"/>
+<use href="#win" x="140" y="248"/>
+<use href="#win" x="190" y="248"/>
+<use href="#win" x="370" y="248"/>
+<use href="#win" x="420" y="248"/>
+<use href="#ist" x="244" y="256"/>
+<use href="#ap" x="320" y="235"/>
+<use href="#win" x="140" y="324"/>
+<use href="#win" x="190" y="324"/>
+<use href="#win" x="370" y="324"/>
+<use href="#win" x="420" y="324"/>
+<use href="#ist" x="244" y="332"/>
+<use href="#ap" x="320" y="311"/>
+<use href="#win" x="140" y="402"/><use href="#win" x="190" y="402"/>
+<use href="#ist" x="244" y="410"/>
+<rect x="266" y="392" width="68" height="68" rx="3" fill="#0a1f44"/><rect x="271" y="397" width="58" height="63" fill="#123d78"/><rect x="298" y="397" width="4" height="63" fill="#0a1f44"/>
+<rect x="342" y="400" width="18" height="34" rx="3" fill="#0a1f44" stroke="#9fb8d8" stroke-width="1.4"/><rect x="345" y="408" width="12" height="18" rx="1.5" fill="#4cc3ff"/><circle cx="351" cy="404" r="1.4" fill="#9fb8d8"/>
+<rect x="410" y="396" width="40" height="58" rx="4" fill="#0a1f44" stroke="#4cc3ff" stroke-width="2"/><rect x="416" y="404" width="28" height="5" rx="2" fill="#4cc3ff"/><rect x="416" y="414" width="28" height="5" rx="2" fill="#2f86d0"/><rect x="416" y="424" width="28" height="5" rx="2" fill="#2f86d0"/><circle cx="421" cy="443" r="3" fill="#25d366"/><circle cx="430" cy="443" r="3" fill="#4cc3ff"/>
+<path d="M320 86V140H460V396" fill="none" stroke="#4cc3ff" stroke-width="1.6" stroke-dasharray="4 5" opacity=".5"/>
+<rect x="448" y="34" width="4" height="36" fill="#cfe3f7"/><rect x="442" y="32" width="16" height="8" rx="2" fill="#e6eefa"/><path d="M436 28a20 20 0 0 1 28 0M430 20a30 30 0 0 1 40 0" fill="none" stroke="#4cc3ff" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="84,100 0,60 0,250" fill="url(#cone2)"/><g transform="translate(120 100) scale(-1 1)"><use href="#tur"/></g>
+<polygon points="516,100 600,60 600,250" fill="url(#cone)"/><g transform="translate(480 100)"><use href="#tur"/></g>
+<polygon points="84,392 0,360 0,480" fill="url(#cone2)"/><g transform="translate(120 392) scale(-1 1)"><use href="#tur"/></g>
+<polygon points="516,392 600,360 600,480" fill="url(#cone)"/><g transform="translate(480 392)"><use href="#tur"/></g>
+<polygon points="300,388 262,462 338,462" fill="url(#coned)"/><path d="M288 384h24v3a12 12 0 0 1-24 0z" fill="#f4f8fd"/><circle cx="300" cy="389" r="4" fill="#0a1f44"/><circle cx="300" cy="389" r="1.6" fill="#4cc3ff"/>
+<g font-family="Figtree,sans-serif" font-size="15" font-weight="600" fill="#e6eefa"><rect x="6" y="30" width="92" height="28" rx="14" fill="#0a1f44" stroke="#2f86d0"/><text x="52.0" y="49" text-anchor="middle">CCTV</text><rect x="290" y="6" width="140" height="28" rx="14" fill="#0a1f44" stroke="#2f86d0"/><text x="360.0" y="25" text-anchor="middle">Mobile booster</text><rect x="492" y="190" width="104" height="28" rx="14" fill="#0a1f44" stroke="#2f86d0"/><text x="544.0" y="209" text-anchor="middle">Wi‑Fi</text><rect x="492" y="416" width="104" height="28" rx="14" fill="#0a1f44" stroke="#2f86d0"/><text x="544.0" y="435" text-anchor="middle">Network</text><rect x="4" y="246" width="132" height="28" rx="14" fill="#0a1f44" stroke="#2f86d0"/><text x="70.0" y="265" text-anchor="middle">Indoor stations</text><rect x="4" y="486" width="110" height="28" rx="14" fill="#0a1f44" stroke="#2f86d0"/><text x="59.0" y="505" text-anchor="middle">Door entry</text></g>
+<g stroke="#2f86d0" stroke-width="2" fill="none" opacity=".75"><path d="M430 20H448"/><path d="M492 204H336"/><path d="M492 430H450"/><path d="M136 260H244"/><path d="M114 500H200L342 420"/></g>
+</svg>
+</div>
+</div></div>
+
+<section class="clients" aria-labelledby="clients-h">
+<div class="wrap"><p class="label" id="clients-h">Trusted by property companies across London</p></div>
+<div class="rail"><div class="track" id="clientTrack"></div></div>
+</section>
+
+<section class="proj band" aria-labelledby="proj-h"><div class="wrap">
+<h2 id="proj-h">No job too big or too small</h2>
+<p class="lead" style="color:#c3d6ef">A video doorbell for your house or CCTV for a whole development: the same team, the same standards.</p>
+<div class="counts">
+<div><span class="n" data-to="1000" data-plus>0</span><span class="u">cameras installed</span></div>
+<div><span class="n" data-to="150" data-plus>0</span><span class="u">recorders installed</span></div>
+<div><span class="n" data-to="5" data-plus>0</span><span class="u">engineers and staff</span></div>
+</div>
+<div class="grid">
+<div class="pcard"><div class="u">Homes and small businesses</div><p>Doorbells, cameras, alarms and Wi‑Fi, fitted neatly and set up on your phone before we leave.</p></div>
+<div class="pcard"><div class="u">HMOs and landlords</div><p>Vandal-proof cameras, door entry and tenant Wi‑Fi across single houses or whole portfolios.</p></div>
+<div class="pcard"><div class="u">Large buildings</div><p>CCTV and video intercom for a 110-flat building, and a single site with over 100 cameras.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-bottom:0"><div class="wrap">
+<h2>Who we work with</h2>
+<div class="sect"><span>Developers and new builds</span><span>Housing providers</span><span>Property managers</span><span>HMO landlords</span><span>Offices and commercial</span><span>Homeowners</span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What we install</h2>
+<p class="lead">One team from design to handover: cabling, equipment, configuration and remote access, on projects of any size.</p>
+<div class="grid" id="svcCards"></div>
+</div></section>
+
+<section class="brands" aria-labelledby="brands-h">
+<div class="wrap"><p class="label" id="brands-h">Manufacturers and suppliers we work with</p></div>
+<div class="rail"><div class="track" id="brandTrack"></div></div>
+</section>
+
+<section class="why band" aria-labelledby="why-h"><div class="wrap">
+<h2 id="why-h">Why choose Swift Cam</h2>
+<div class="grid" id="whyCards"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>How a job runs</h2>
+<div class="steps">
+<div class="step"><h3>Get your price</h3><p>Answer a few questions online and see a price range straight away.</p></div>
+<div class="step"><h3>Free site survey</h3><p>We visit, check cable routes and confirm the exact equipment.</p></div>
+<div class="step"><h3>Installation</h3><p>Neat cabling, tested equipment and minimal disruption to tenants.</p></div>
+<div class="step"><h3>Handover</h3><p>We set up the app, show you how it works and give access to the people who need it.</p></div>
+</div>
+</div></section>
+
+<section class="cta-band band"><div class="wrap">
+<div><h2>See your price, or let us call you</h2><p>Get an estimate in about two minutes, or leave your number and an engineer will call you back.</p>
+<form class="cb" data-cb novalidate><input type="tel" autocomplete="tel" placeholder="Your phone number" aria-label="Your phone number"><button class="btn btn-main" type="submit">Call me back</button><span class="msg" role="status"></span></form></div>
+<a class="btn btn-ghost" href="#quote">Start the price calculator</a>
+</div></section>
+</section>
+
+<!-- SERVICES -->
+<section class="view" id="v-services">
+<div class="pagehead"><div class="wrap"><h1>Services</h1><p class="lead">Every low voltage system a building needs, designed and installed by one team, from a single house to large residential developments.</p></div></div>
+<div class="band"><div class="wrap" id="svcList"></div></div>
+<section class="cta-band band"><div class="wrap"><div><h2>Know what you need?</h2><p>Get a price range in two minutes.</p></div><a class="btn btn-main" href="#quote">Get your price</a></div></section>
+</section>
+
+<!-- GALLERY -->
+<section class="view" id="v-gallery">
+<div class="pagehead"><div class="wrap"><h1>Our work</h1><p class="lead">Real jobs, photographed on site by our engineers: from a single camera on a family home to full low voltage packages for large residential blocks. Some are finished, some caught halfway through.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="gfeat">
+<figure><img src="img/proj-aylesbury.jpg" alt="Curved brick residential building above shops in Aylesbury" loading="lazy"><figcaption><b>Aylesbury</b>111 flats with 60 cameras and full access control.</figcaption></figure>
+<figure><img src="img/proj-front.jpg" alt="Residential block, front view" loading="lazy"><figcaption><b>Hayes</b>New-build residential block: full low voltage package: 75 video intercom stations and around 100 cameras. Developer's visualisation.</figcaption></figure>
+<figure><img src="img/proj-aerial.jpg" alt="Residential block, aerial view" loading="lazy"><figcaption><b>Hayes</b>The same development from above. Developer's visualisation.</figcaption></figure>
+</div>
+<div class="ghead"><div><h2>From the job sheet</h2><p>Tap any photo to see it full size.</p></div><div class="gchips" id="gchips" role="group" aria-label="Filter photos"></div></div>
+<div class="board"><div class="collage" id="gal"></div></div>
+<div class="gmore"><button class="btn btn-line" id="gmore" type="button">Show more photos</button></div>
+</div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" type="button" aria-label="Close">&times;</button><button class="pv" type="button" aria-label="Previous photo">&#8249;</button><figure><img alt=""><figcaption></figcaption></figure><button class="nx" type="button" aria-label="Next photo">&#8250;</button></div>
+<section class="cta-band band"><div class="wrap"><div><h2>Want something like this?</h2><p>Get a price range in two minutes, or ask us to survey the site.</p></div><a class="btn btn-main" href="#quote">Get your price</a></div></section>
+</section>
+
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+<div class="pagehead"><div class="wrap"><h1>About Swift Cam</h1><p class="lead">A London security installer that does the job properly and picks up the phone afterwards.</p></div></div>
+<div class="band"><div class="wrap split">
+<div>
+<h2>Who we are</h2>
+<p class="lead">Swift Cam Limited designs and installs CCTV, intercom and door entry, access control, alarms, Wi‑Fi and networks across London and beyond.</p>
+<p class="lead">Our projects range from single homes and offices to large residential buildings: recent work includes CCTV and video intercom for a 110-flat building, and a single site with over 100 cameras. We work for developers, housing providers, property managers, HMO landlords, businesses and homeowners.</p>
+<p class="lead">We are a Hikvision Gold Partner and work with the leading manufacturers, choosing the right equipment for each site. Every job is carried out by our own directly employed, vetted engineers and comes with a warranty.</p>
+<p class="lead">We don't tie customers into monthly contracts. If something needs attention, call us and we'll come out.</p>
+</div>
+<div class="facts-list">
+<div><b>Areas covered</b><span>London and beyond</span></div>
+<div><b>Project size</b><span>From one camera to 100+ camera sites</span></div>
+<div><b>Customers</b><span>Developers, housing providers, property managers, businesses, homes</span></div>
+<div><b>Accreditation</b><span>Hikvision Gold Partner</span></div>
+<div><b>Our engineers</b><span>Directly employed and vetted</span></div>
+<div><b>Warranty</b><span>On every installation</span></div>
+<div><b>Company</b><span>Swift Cam Ltd, company no. 15638230</span></div>
+</div>
+</div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="v-contact">
+<div class="pagehead"><div class="wrap"><h1>Contact us</h1><p class="lead">Call, WhatsApp or send a message. We'll get back to you the same day where we can.</p></div></div>
+<div class="band"><div class="wrap split">
+<div class="facts-list">
+<div><b>Office</b><span><a href="tel:+442036331911">020 3633 1911</a></span></div>
+<div><b>Mobile and WhatsApp</b><span><a href="https://wa.me/447359356804" data-wa>07359 356 804</a></span></div>
+<div><b>Email</b><span><a href="mailto:sales@swiftcam.uk">sales@swiftcam.uk</a></span></div>
+<div><b>Based in</b><span>London E5</span></div>
+</div>
+<form id="cform" novalidate>
+<h2>Book a callback or survey</h2>
+<div class="row2"><label>Your name<input id="c-name" autocomplete="name"></label><label>Phone<input id="c-tel" type="tel" autocomplete="tel"></label></div>
+<div class="row2"><label>Email<input id="c-email" type="email" autocomplete="email"></label><label>Postcode<input id="c-pc" autocomplete="postal-code"></label></div>
+<label>What would you like?<select id="c-type"><option>A callback</option><option>A free site survey</option><option>A repair or call-out</option></select></label>
+<label>Message<textarea id="c-msg" rows="4"></textarea></label>
+<p class="err" id="c-err" role="alert"></p>
+<div class="qnav" style="justify-content:flex-start;margin-top:0"><button class="btn btn-blue" type="submit" data-via="email">Send by email</button><button class="btn btn-line" type="submit" data-via="wa">Send on WhatsApp</button></div>
+</form>
+</div></div>
+</section>
+
+<!-- QUOTE -->
+<section class="view" id="v-quote">
+<div class="pagehead"><div class="wrap"><h1>Get your price</h1><p class="lead">Answer a few questions and see a price range as you go. Prices include installation.</p></div></div>
+<div class="band"><div class="wrap qwrap">
+<div class="qbox"><div class="prog" id="prog"></div><div id="qstep"></div>
+<p class="err" id="qerr" role="alert"></p>
+<div class="qnav"><button class="btn btn-line" id="back" type="button">Back</button><button class="btn btn-blue" id="next" type="button">Next</button></div></div>
+<aside class="est" aria-live="polite">
+<p class="lbl">Your estimate</p>
+<p class="big" id="range">£0</p>
+<p class="vat" id="vatline">Add your systems to see a price</p>
+<div class="toggle" role="group" aria-label="Show prices"><button type="button" id="exv" aria-pressed="true">Ex VAT</button><button type="button" id="incv" aria-pressed="false">Inc VAT</button></div>
+<ul id="lines"></ul>
+<p class="big-note">A guide range based on your answers. Your final price is confirmed after a free site survey.</p>
+</aside>
+</div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<div><img src="img/logo-white.png" alt="Swift Cam Limited"><p style="margin-top:14px">CCTV, intercom, access control, alarms, Wi‑Fi and networks for buildings of every size, across London and beyond.</p></div>
+<div><h3>Contact</h3><p><a href="tel:+442036331911">020 3633 1911</a><br><a href="https://wa.me/447359356804" data-wa>WhatsApp 07359 356 804</a><br><a href="mailto:sales@swiftcam.uk">sales@swiftcam.uk</a><br>London E5</p></div>
+<div><h3>Pages</h3><p><a href="#services">Services</a><br><a href="#gallery">Gallery</a><br><a href="#about">About</a><br><a href="#quote">Get your price</a></p></div>
+<p class="legal">Swift Cam Ltd · Registered in England and Wales, company no. 15638230 · VAT no. 466810670</p>
+</div></footer>
+
+<a class="wa" href="https://wa.me/447359356804" data-wa aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script>
+{
+const PHONE='447359356804',EMAIL='sales@swiftcam.uk';
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* icons */
+const I={
+cctv:'<path d="M3 9l13-5 3 7-13 5z" fill="#4cc3ff"/><path d="M6 15l1 3H3v3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="16" cy="9" r="1.6" fill="#0a1f44"/>',
+door:'<rect x="6" y="3" width="12" height="18" rx="2" fill="#4cc3ff"/><rect x="9" y="6" width="6" height="4" rx="1" fill="#0a1f44"/><circle cx="12" cy="14" r="1.8" fill="#0a1f44"/>',
+alarm:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="#4cc3ff"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#0a1f44" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+wifi:'<path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0" stroke="#4cc3ff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12" cy="19" r="1.8" fill="#fff"/>',
+net:'<rect x="3" y="4" width="18" height="7" rx="2" fill="#4cc3ff"/><rect x="3" y="13" width="18" height="7" rx="2" fill="#2f86d0"/><circle cx="7" cy="7.5" r="1.2" fill="#0a1f44"/><circle cx="7" cy="16.5" r="1.2" fill="#fff"/>',
+key:'<circle cx="8" cy="12" r="4.5" fill="#4cc3ff"/><path d="M12 12h9v3M18 12v3" stroke="#4cc3ff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="8" cy="12" r="1.6" fill="#0a1f44"/>',
+fix:'<path d="M14.5 4a4.5 4.5 0 0 0-4.2 6.1L4 16.4 7.6 20l6.3-6.3A4.5 4.5 0 0 0 20 9.5l-2.7 2.7-3-3L17 6.5A4.5 4.5 0 0 0 14.5 4z" fill="#4cc3ff"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+
+
+/* service scenes */
+const SC={
+cctv:`<rect width="320" height="180" fill="#0d2b5e"/><rect x="0" y="0" width="120" height="180" fill="#123d78"/><rect x="120" y="0" width="6" height="180" fill="#0a1f44"/><polygon points="96,52 320,10 320,170" fill="url(#g1)"/><rect x="40" y="38" width="12" height="34" fill="#cfe3f7"/><rect x="34" y="66" width="24" height="8" rx="3" fill="#9fb8d8"/><g transform="rotate(14 70 52)"><rect x="40" y="38" width="64" height="28" rx="10" fill="#f4f8fd"/><rect x="96" y="42" width="14" height="20" rx="5" fill="#0a1f44"/><circle cx="103" cy="52" r="5" fill="#4cc3ff"/></g><circle cx="58" cy="44" r="3" fill="#25d366"/><rect x="196" y="118" width="92" height="40" rx="8" fill="#0a1f44" stroke="#4cc3ff"/><rect x="204" y="126" width="34" height="24" rx="3" fill="#1f5aa6"/><rect x="244" y="126" width="36" height="24" rx="3" fill="#2f86d0"/>`,
+door:`<rect width="320" height="180" fill="#123d78"/><rect x="0" y="150" width="320" height="30" fill="#0a1f44"/><rect x="28" y="16" width="104" height="164" rx="4" fill="#0a1f44"/><rect x="34" y="22" width="92" height="158" fill="#1a4a8c"/><rect x="118" y="92" width="4" height="22" rx="2" fill="#cfe3f7"/><rect x="160" y="22" width="62" height="128" rx="10" fill="#0b1830" stroke="#9fb8d8" stroke-width="2"/><circle cx="191" cy="34" r="4" fill="#2f86d0"/><rect x="167" y="44" width="48" height="76" rx="5" fill="#4cc3ff"/><circle cx="191" cy="72" r="12" fill="#e6eefa"/><path d="M175 110a16 13 0 0 1 32 0" fill="#e6eefa"/><rect x="172" y="126" width="38" height="14" rx="7" fill="#25d366"/><rect x="242" y="44" width="58" height="40" rx="5" fill="#0b1830" stroke="#9fb8d8" stroke-width="1.5"/><rect x="246" y="48" width="50" height="30" rx="3" fill="#2f86d0"/><circle cx="271" cy="60" r="6" fill="#e6eefa"/><rect x="262" y="88" width="18" height="4" rx="2" fill="#9fb8d8"/>`,
+alarm:`<rect width="320" height="180" fill="#0d2b5e"/><rect x="0" y="130" width="320" height="50" fill="#0a1f44"/><rect x="60" y="48" width="70" height="70" rx="16" fill="#f4f8fd"/><circle cx="95" cy="83" r="14" fill="none" stroke="#4cc3ff" stroke-width="4"/><circle cx="95" cy="83" r="4" fill="#25d366"/><rect x="190" y="30" width="44" height="64" rx="12" fill="#e6eefa"/><circle cx="212" cy="54" r="10" fill="#0a1f44"/><circle cx="212" cy="54" r="4" fill="#4cc3ff"/><path d="M212 100L170 160h84z" fill="#4cc3ff" opacity=".18"/><rect x="250" y="100" width="40" height="24" rx="6" fill="#e6eefa"/><rect x="250" y="128" width="40" height="8" rx="3" fill="#cfe3f7"/>`,
+wifi:`<rect width="320" height="180" fill="#123d78"/><rect x="0" y="0" width="320" height="34" fill="#0a1f44"/><ellipse cx="160" cy="42" rx="40" ry="10" fill="#f4f8fd"/><rect x="120" y="34" width="80" height="8" fill="#f4f8fd"/><circle cx="160" cy="44" r="3" fill="#4cc3ff"/>${[40,70,100,130].map((r,i)=>`<path d="M${160-r} ${50+r*.55}a${r} ${r*.7} 0 0 0 ${2*r} 0" fill="none" stroke="#4cc3ff" stroke-width="3" opacity="${1-i*.2}"/>`).join('')}<rect x="30" y="130" width="40" height="30" rx="4" fill="#0a1f44"/><rect x="250" y="120" width="30" height="44" rx="6" fill="#0a1f44"/><rect x="254" y="126" width="22" height="30" rx="2" fill="#2f86d0"/>`,
+net:`<rect width="320" height="180" fill="#0d2b5e"/><rect x="90" y="14" width="140" height="166" rx="8" fill="#0a1f44" stroke="#2f86d0" stroke-width="2"/>${[0,1,2,3].map(i=>`<rect x="104" y="${28+i*34}" width="112" height="24" rx="3" fill="#123d78"/>${[...Array(10)].map((_,j)=>`<rect x="${110+j*10}" y="${36+i*34}" width="6" height="7" rx="1" fill="${(i+j)%3?'#4cc3ff':'#25d366'}"/>`).join('')}`).join('')}<path d="M90 50C50 50 40 90 0 90M90 84C60 84 50 120 0 130M230 60C270 60 280 100 320 100" stroke="#4cc3ff" stroke-width="3" fill="none" opacity=".6"/>`,
+key:`<rect width="320" height="180" fill="#123d78"/><rect x="0" y="150" width="320" height="30" fill="#0a1f44"/><rect x="34" y="12" width="110" height="168" rx="4" fill="#0a1f44"/><rect x="40" y="18" width="98" height="162" fill="#1a4a8c"/><rect x="40" y="18" width="98" height="12" fill="#9fb8d8"/><rect x="124" y="90" width="4" height="20" rx="2" fill="#cfe3f7"/><rect x="170" y="38" width="44" height="74" rx="8" fill="#0b1830" stroke="#9fb8d8" stroke-width="2"/><path d="M182 62a10 10 0 0 1 20 0M178 58a14 14 0 0 1 28 0" stroke="#4cc3ff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="192" cy="92" r="4" fill="#25d366"/><g transform="rotate(-14 262 70)"><rect x="232" y="50" width="62" height="40" rx="6" fill="#e6eefa"/><rect x="240" y="58" width="14" height="10" rx="2" fill="#f5c542"/><rect x="240" y="76" width="40" height="4" rx="2" fill="#9fb8d8"/></g><g transform="rotate(12 262 128)"><path d="M248 112h28a8 8 0 0 1 8 8v12a14 14 0 0 1-14 14h-16a14 14 0 0 1-14-14v-12a8 8 0 0 1 8-8z" fill="#2f86d0"/><circle cx="262" cy="120" r="4" fill="#0a1f44"/><circle cx="262" cy="134" r="5" fill="none" stroke="#e6eefa" stroke-width="2"/></g>`};
+const scene=k=>k==='alarm'?`<div class="scene sir"><img src="img/siren.png" alt="Ajax siren with Swift Cam branding"></div>`:`<div class="scene"><svg viewBox="0 0 320 180" aria-hidden="true"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#4cc3ff" stop-opacity=".5"/><stop offset="1" stop-color="#4cc3ff" stop-opacity="0"/></linearGradient></defs>${SC[k]||''}</svg></div>`;
+const SVC=[
+['cctv','CCTV','IP camera systems from a few cameras to 100+ across a whole development.',['Indoor, outdoor, vandal-proof, PTZ and number-plate (ANPR) cameras','Colour night vision, high resolution and audio','Recorders, servers and RAID storage sized to the site','Viewing on site and remotely for owners, managers and staff']],
+['door','Intercom and door entry','Video door entry from a single front door to buildings with 100+ flats.',['Door stations with camera, keypad and fob or card reader','Indoor screens in every flat, plus calls to the app','Gates, multiple entrances and concierge set-ups','Hikvision, Akuvox and other leading systems']],
+['alarm','Intruder alarms','Ajax wireless alarms for homes, offices and commercial premises, controlled from your phone.',['Motion, door, window and glass-break sensors','Sirens and app alerts','Clean wireless installs with no chasing walls']],
+['wifi','Wi‑Fi','Reliable Wi‑Fi across homes, HMOs, offices and whole buildings. Our landlord clients see 50% fewer tenant call-outs once fast, reliable internet is in.',['Professional ceiling access points designed for coverage','One seamless network across every floor','Mobile signal boosters for poor reception','Wireless links between buildings, gates and car parks']],
+['net','Networking','Structured cabling and network infrastructure for new builds and refurbishments.',['Data points and first fix cabling','Rack and wall cabinets, patch panels and PoE switches','Backbone cabling between floors and buildings']],
+['key','Access control','Fob, card and keypad entry for every door that needs it.',['Communal entrances, bin stores, bike rooms and car parks','Mag locks, exit and break-glass buttons','Multi-door controllers that grow with the building']],
+['fix','Repairs and call-outs','Faults on CCTV, door entry and Wi‑Fi systems, including ones we didn\'t fit.',['Fault finding and repairs','Password resets and app access','Upgrades to older systems']]];
+document.getElementById('svcCards').innerHTML=SVC.slice(0,6).map(s=>`<div class="card">${scene(s[0])}<h3>${s[1]}</h3><p>${s[2]}</p><a href="#services" style="font-weight:700;color:var(--blue);margin-top:auto">Read more</a></div>`).join('');
+document.getElementById('svcList').innerHTML=SVC.map(s=>`<div class="svc"><div><div class="card" style="padding:0;background:none;border:0"><div class="ic">${ic(s[0])}</div></div><h2 style="margin-top:14px">${s[1]}</h2></div><div><p class="lead" style="margin-top:0">${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+
+const WHY=[['alarm','Hikvision Gold Partner','Direct access to Hikvision support and the full product range, from single cameras to enterprise systems.'],
+['key','Our own vetted engineers','Every installer is directly employed and vetted. No subcontractors turning up on your site.'],
+['fix','Warranty on every job','Every installation comes with a warranty, and we come back if anything needs attention.'],
+['net','Jobs big and small','From a single doorbell or camera to systems with 100+ cameras, every job gets the same care.'],
+['wifi','No monthly contracts','You own your system. Call us when you need us; no subscriptions to keep paying.'],
+['door','Set up before we leave','App access configured for owners, managers and site staff, and shown to whoever needs it.']];
+document.getElementById('whyCards').innerHTML=WHY.map(w=>`<div class="wcard"><div class="ic">${ic(w[0])}</div><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('');
+const rail=(items)=>{const one=items.map(([img,name])=>`<div class="tile">${img?`<img src="img/${img}" alt="${name}">`:`<b>${name}</b>`}</div>`).join('');
+return one+items.map(([img,name])=>`<div class="tile" aria-hidden="true">${img?`<img src="img/${img}" alt="">`:`<b>${name}</b>`}</div>`).join('')};
+const clients=[['seal.png','Seal Housing'],['goldwaters.png','Goldwaters Group'],['klifer.png','Klifer Developments'],['cromwood.jpg','Cromwood Housing Group'],['lands.png','Lands Partners'],['maple.png','Maple Property Group']];
+document.getElementById('clientTrack').innerHTML=rail([...clients,...clients]);
+const brands=[['hikvision.png','Hikvision'],['acuseek.png','AcuSeek'],['','HiLook'],['dahua.png','Dahua'],['ajax.png','Ajax'],['ruijie.png','Ruijie and Reyee'],['tplink.png','TP-Link'],['akuvox.png','Akuvox'],['2n.png','2N'],['grandstream.png','Grandstream'],['','Fortis'],['adk.png','ADK Security']];
+document.getElementById('brandTrack').innerHTML=rail(brands);
+
+const GAL=[["cctv-01", "cctv", 0, "hs", "Hikvision PTZ camera and wireless bridge on a swan-neck column, fitted from a cherry picker", 1.0], ["cctv-29", "cctv", 0, "p", "Hikvision dome camera on a ceiling soffit", 0.8], ["tools-01", "tools", 0, "hp", "Every SCL engineer has been upgraded to professional Milwaukee equipment", 0.935], ["access-01", "access", 0, "t", "Hikvision access control panel, neatly loomed, with PSU, battery and network switch", 0.667], ["cctv-39", "cctv", 1, "p", "Engineer fitting a column-mounted camera from a boom lift", 0.8], ["cctv-04", "cctv", 0, "s", "Multi-lens PTZ camera mounted high on a facade above a landscaped courtyard", 1.0], ["cctv-52", "cctv", 0, "p", "Turret camera on dark brickwork beside full-height glazing", 0.879], ["access-02", "access", 1, "p", "Access control panel mid-termination", 0.8], ["intercom-09", "door", 0, "p", "Hikvision touchscreen indoor monitor in a flat", 0.8], ["cctv-40", "cctv", 0, "hp", "Three turret cameras on a neat conduit run up a brick corner", 0.8], ["cctv-21", "cctv", 0, "w", "Wall-mounted screen showing the live CCTV multi-view", 1.778], ["cabinet-04", "net", 0, "s", "Two dome cameras above an equipment cabinet in a communal corridor", 1.0], ["cctv-53", "cctv", 0, "p", "HiLook dome camera above slatted timber panelling in a modern hallway", 0.882], ["intercom-10", "door", 0, "t", "Hikvision touchscreen indoor monitor on a hallway wall", 0.667], ["cctv-31", "cctv", 0, "s", "HiLook dome camera in a ceiling corner", 1.0], ["network-05", "net", 1, "l", "Data cabinet being configured on the Ruijie dashboard", 1.5], ["cctv-35", "cctv", 0, "p", "CCTV cameras and floodlights above a house entrance", 0.801], ["intercom-01", "door", 0, "hp", "Hikvision modular video door entry with keypad and fob reader, SCL instruction plate", 0.667], ["cctv-54", "cctv", 0, "hp", "HiLook dome camera neatly placed beside a feature wall light", 0.75], ["network-02", "net", 1, "p", "All-Rack data cabinet with red and blue patching", 0.8], ["access-07", "access", 0, "p", "Touch-free exit button and emergency door release beside a smoke vent control", 0.8], ["cctv-22", "cctv", 0, "s", "HiLook dome camera in a communal hallway corner, above two flat doors", 1.0], ["intercom-04", "door", 0, "s", "Video door entry panel with engraved instruction plate on a stone entrance pier", 1.0], ["wifi-01", "net", 0, "s", "Ruijie Wi-Fi access point and Hikvision dome camera sharing one tidy trunking run", 1.0], ["intercom-15", "door", 0, "t", "Hikvision modular door entry with keypad, fob reader and SCL instruction plate on a glazed entrance", 0.538], ["cctv-11", "cctv", 0, "s", "Turret camera on brickwork with its cable run in black conduit", 1.0], ["network-08", "net", 0, "s", "Point-to-point wireless link on the roof of a site office", 1.047], ["cabinet-07", "net", 0, "s", "Wall cabinet fitted above a fire exit door", 0.949], ["cctv-20", "cctv", 0, "hp", "Hikvision NVR in a wall cabinet with a monitor showing the live camera view", 0.8], ["cctv-08", "cctv", 0, "l", "Turret cameras on a brick building corner with neat black conduit", 1.5], ["network-09", "net", 1, "p", "Data cabinet with red and blue patching, PoE switch and recorder", 0.853], ["access-05", "access", 0, "w", "Maglock fitted to a glazed entrance door", 1.778], ["network-07", "net", 0, "s", "Labelled Cat6 terminations", 1.0], ["cctv-38", "cctv", 1, "s", "Recorder with SCL install label in a riser cupboard", 1.0], ["wifi-02", "net", 0, "l", "Ruijie ceiling-mounted Wi-Fi access point in a communal hallway", 1.5], ["cabinet-06", "net", 1, "l", "Wall cabinet with SCL label in a cupboard", 1.5], ["cctv-55", "cctv", 0, "s", "Dome camera and equipment cabinet above a communal entrance door", 1.118], ["cctv-50", "cctv", 0, "p", "Three turret cameras on a conduit run around a Victorian brick corner", 0.8], ["intercom-06", "door", 0, "l", "Video door entry panel on a mosaic-tiled entrance wall", 1.5], ["access-03", "access", 0, "hp", "Hikvision door controller with PSU and standby battery, wiring neatly dressed", 0.8], ["cabinet-03", "net", 0, "l", "Wall cabinet with SCL install label beside the broadband termination box", 1.5], ["cctv-32", "cctv", 0, "p", "HiLook dome camera above a door in a communal hallway", 0.8], ["cctv-56", "cctv", 0, "p", "HiLook dome camera covering two flat doors in a communal hallway", 0.75], ["intercom-14", "door", 0, "p", "Hikvision touchscreen indoor monitor beside a flat entrance door", 0.8], ["network-03", "net", 0, "s", "Patch panel with neatly run blue patch leads", 1.0], ["cctv-28", "cctv", 0, "p", "Hikvision dome camera above a fire door in a communal hallway", 0.8], ["intercom-02", "door", 0, "t", "Hikvision video door entry panel with keypad on a gate post, with SCL instruction plate", 0.667], ["access-04", "access", 0, "l", "Maglock with status LED on a glazed entrance door", 1.5], ["cctv-57", "cctv", 0, "w", "Live view of a 16-camera system covering stairs, corridors, entrances and the car park", 1.6], ["cctv-03", "cctv", 0, "p", "Hikvision PTZ camera on a wall bracket at the corner of a brick building", 0.8], ["intercom-08", "door", 0, "p", "Door entry panel and turret camera on the brick pier of an HMO entrance", 0.8], ["network-01", "net", 0, "hp", "Comms room with All-Rack data cabinet, red and blue patching, recorder and power supplies", 0.8], ["power-01", "net", 0, "t", "Battery-backed power supply with SCL install label, status LEDs lit", 0.667], ["cctv-12", "cctv", 0, "s", "Dome camera in a corridor corner between a vent and a flat door", 1.0], ["cctv-58", "cctv", 0, "p", "Turret camera above a period front door, cabled in matching trunking", 0.816], ["intercom-12", "door", 0, "p", "Close-up of a gate-mounted Hikvision video door entry panel", 0.8], ["alarm-01", "alarm", 0, "l", "SCL-branded alarm siren", 1.5], ["cctv-09", "cctv", 0, "p", "Turret cameras on a mosaic-tiled column, cabled in neat black conduit", 0.8], ["intercom-05", "door", 0, "p", "Hikvision keypad door entry panel and instruction plate on painted brick", 0.8], ["power-02", "net", 0, "p", "Battery-backed power supply with power, DC output and charge LEDs", 0.8], ["cctv-59", "cctv", 0, "p", "Dome camera covering the front door from inside the hallway", 0.844], ["cctv-45", "cctv", 0, "p", "Hikvision dome camera above a doorway", 0.8], ["intercom-11", "door", 1, "t", "Door entry panel and turret camera in a white entrance porch", 0.465], ["cctv-15", "cctv", 0, "hs", "Turret camera under a tiled canopy, with blue sky and pine trees behind", 1.0], ["cctv-43", "cctv", 0, "s", "Victorian building with CCTV cameras on neat conduit runs", 1.0], ["cctv-51", "cctv", 0, "l", "Hikvision PTZ and column camera covering a padel court", 1.5], ["cctv-60", "cctv", 0, "s", "HiLook dome camera on a corner column", 0.938], ["intercom-13", "door", 0, "t", "Keypad video door entry panel with SCL instruction plate beside a glazed entrance", 0.667], ["network-06", "net", 1, "l", "Open data cabinet mid-installation with laptop commissioning", 1.5], ["cctv-37", "cctv", 0, "p", "Bullet camera on a gate post covering the site entrance", 0.8], ["cabinet-02", "net", 0, "t", "Compact network cabinet with Ruijie switch and SCL install label above a door", 0.667], ["access-06", "access", 0, "t", "Touch-free exit button with emergency door release", 0.667], ["cctv-61", "cctv", 0, "s", "HiLook dome camera with matching trunking in a stairwell corner", 0.939], ["intercom-03", "door", 0, "t", "Hikvision modular video door entry panel with camera, keypad and card reader", 0.667], ["cctv-49", "cctv", 0, "t", "Swan-neck camera column with PTZ and wireless dish, set among the trees", 0.667], ["cabinet-05", "net", 0, "p", "Wall-mounted equipment cabinet with SCL label and dome camera in a riser cupboard", 0.8], ["intercom-07", "door", 0, "t", "Hikvision door entry panel on brickwork beside a building entrance", 0.667], ["cctv-02", "cctv", 0, "hp", "PTZ camera on a rooftop parapet with a wireless link mast, overlooking the grounds", 0.8], ["cctv-62", "cctv", 0, "p", "Hikvision dome camera beside a PIR entrance light", 0.866], ["cctv-17", "cctv", 0, "p", "Turret camera on a concrete pier beneath a canopy", 0.8], ["cabinet-01", "net", 0, "t", "Recorder enclosure and PoE switch with cables run in white conduit", 0.472], ["network-04", "net", 1, "l", "Data cabinet with red and blue patching and Ruijie switches", 1.5], ["cctv-07", "cctv", 0, "p", "Pole-mounted PTZ camera with a point-to-point wireless dish", 0.8], ["cctv-19", "cctv", 0, "l", "HiLook turret camera on a tiled building corner with matching white conduit", 1.5], ["cctv-63", "cctv", 0, "p", "HiLook dome camera in a two-tone stairwell", 0.75], ["cctv-34", "cctv", 0, "p", "Dome camera above the door in a communal kitchen", 0.764], ["cctv-41", "cctv", 0, "l", "Turret cameras on conduit around a Victorian brick tower", 1.5], ["cctv-10", "cctv", 0, "l", "Two turret cameras joined by a neat conduit run, above a video door entry panel", 1.5], ["cctv-30", "cctv", 0, "p", "Dome camera above a fire door in a newly finished hallway", 0.8], ["cctv-27", "cctv", 0, "p", "Hikvision dome camera, corner-mounted in a communal hallway", 0.8], ["cctv-64", "cctv", 0, "p", "Turret camera on London stock brick", 0.804], ["cctv-23", "cctv", 0, "hp", "HiLook dome camera beside the fire exit sign, covering a long residential corridor", 0.8], ["cctv-33", "cctv", 0, "w", "HiLook dome camera above two doors in a communal landing", 1.778], ["cctv-06", "cctv", 0, "l", "Hikvision PTZ camera covering a padel court and the surrounding grounds", 1.5], ["cctv-26", "cctv", 0, "s", "HiLook dome camera, corner-mounted in a communal stairwell", 1.0], ["cctv-24", "cctv", 0, "l", "Dome camera above a fire exit door in a communal landing", 1.5], ["cctv-65", "cctv", 0, "p", "HiLook dome camera in a communal kitchen", 0.751], ["cctv-13", "cctv", 0, "p", "Turret camera on a building corner overlooking the street", 0.8], ["cctv-05", "cctv", 0, "l", "Hikvision multi-sensor PTZ camera on a brick facade, seen from above", 1.5], ["cctv-25", "cctv", 0, "p", "HiLook dome camera in a lift lobby corner", 0.8], ["cctv-42", "cctv", 0, "p", "Two turret cameras and a floodlight on a brick corner", 0.8], ["cctv-16", "cctv", 0, "p", "Turret camera on a concrete fascia with a neat conduit entry", 0.8], ["cctv-47", "cctv", 0, "p", "Two Hikvision bullet cameras on a gate post, one covering the road and one the grounds", 0.8], ["cctv-18", "cctv", 0, "l", "Two turret cameras with a stepped white conduit run on a tiled stair tower", 1.5], ["cctv-46", "cctv", 0, "p", "PTZ camera, wireless bridge, horn speaker and floodlights on a swan-neck column", 0.8], ["cctv-48", "cctv", 0, "w", "Rooftop PTZ camera and wireless mast looking out over the grounds", 1.778], ["cctv-14", "cctv", 0, "p", "Turret camera on a building corner, with conduit runs tucked along the soffit", 0.8], ["cctv-36", "cctv", 0, "w", "Dome camera and fire alarm sounder in a renovated hallway", 1.778]];
+(()=>{
+const LAB={all:'All work',cctv:'CCTV',door:'Door entry',access:'Access control',net:'Network & Wi‑Fi',wip:'Job in progress'};
+const ROT=[-2.4,1.6,-1,2.2,-1.7,.8,-2,1.2,-.6,2.6,-1.3,1.9];
+const gal=document.getElementById('gal'),chips=document.getElementById('gchips'),more=document.getElementById('gmore'),lb=document.getElementById('lb');
+let filt='all',shown=36,list=[],cur=0;
+const cnt=k=>k==='all'?GAL.length:k==='wip'?GAL.filter(g=>g[2]).length:GAL.filter(g=>g[1]===k).length;
+chips.innerHTML=Object.keys(LAB).map(k=>`<button type="button" data-f="${k}" class="${k==='wip'?'wip':''}" aria-pressed="${k==='all'}">${LAB[k]}<span>${cnt(k)}</span></button>`).join('');
+chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;shown=36;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+function draw(){
+ list=GAL.filter(g=>filt==='all'||(filt==='wip'?g[2]:g[1]===filt));
+ const vis=list.slice(0,shown);
+ gal.innerHTML=vis.map((g,i)=>{const [f,,w,s,c,ar]=g,h=s[0]==='h',r=h?ROT[i%12]/3:ROT[i%12];
+  const deco=i%5===2?' tape':i%7===4?' pin':'';
+  return `<figure class="pc s-${s}${h?' hero':''}${deco}" style="--rot:${r}deg;animation-delay:${Math.min(i,24)*35}ms" tabindex="0" data-i="${i}" data-r="${ar}" aria-label="${c}${w?' (job in progress)':''}"><img src="img/work/t/${f}.jpg" alt="${c}" loading="lazy" decoding="async">${w?'<span class="tag">Job in progress</span>':''}<figcaption class="cap">${c}</figcaption></figure>`}).join('')||'<p class="gempty">No photos in this group yet.</p>';
+ fit();
+ more.parentNode.style.display=list.length>shown?'':'none';
+ more.textContent=`Show more photos (${list.length-shown} more)`;
+}
+function fit(){if(!gal.offsetWidth)return;const cs=getComputedStyle(gal),cols=cs.gridTemplateColumns.split(' ').map(parseFloat),cg=parseFloat(cs.columnGap),rg=parseFloat(cs.rowGap),rh=parseFloat(cs.gridAutoRows),cw=cols[0];gal.querySelectorAll('.pc').forEach(el=>{const sc=parseInt(getComputedStyle(el).gridColumnStart.replace('span ',''))||1,pad=el.classList.contains('round')?0:(innerWidth<=600?10:14),w=sc*cw+(sc-1)*cg,r=+el.dataset.r,hh=el.classList.contains('round')?w:(w-pad)/r+pad;el.style.gridRowEnd='span '+Math.max(4,Math.round((hh+rg)/(rh+rg)))})}
+let lastW=0;new ResizeObserver(()=>{if(gal.offsetWidth!==lastW){lastW=gal.offsetWidth;fit()}}).observe(gal);
+more.onclick=()=>{shown+=36;draw()};
+const img=lb.querySelector('img'),cap=lb.querySelector('figcaption');
+function show(i){cur=(i+list.length)%list.length;const g=list[cur];img.src=`img/work/${g[0]}.jpg`;img.alt=g[4];cap.innerHTML=`${g[4]}${g[2]?' <b style="color:#f4a62a">(job in progress)</b>':''}<small>${LAB[g[1]]||'Our kit'} · ${cur+1} of ${list.length}</small>`}
+function open(i){show(i);lb.classList.add('open');document.body.style.overflow='hidden';lb.querySelector('.x').focus()}
+function close(){lb.classList.remove('open');document.body.style.overflow='';const t=gal.querySelector(`[data-i="${cur}"]`);t&&t.focus()}
+gal.onclick=e=>{const f=e.target.closest('.pc');f&&open(+f.dataset.i)};
+gal.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pc')){e.preventDefault();open(+e.target.dataset.i)}};
+lb.onclick=e=>{if(e.target===lb||e.target.closest('.x'))close();else if(e.target.closest('.pv'))show(cur-1);else if(e.target.closest('.nx'))show(cur+1)};
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let sx=0;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+draw();
+})();
+
+
+
+/* WhatsApp: app on phones, WhatsApp Web on desktop */
+const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const waUrl=(text='')=>mobile?`whatsapp://send?phone=${PHONE}${text?'&text='+encodeURIComponent(text):''}`:`https://web.whatsapp.com/send?phone=${PHONE}${text?'&text='+encodeURIComponent(text):''}`;
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-wa]');if(!a)return;e.preventDefault();location.href=waUrl();});
+for(const f of document.querySelectorAll('form[data-cb]'))f.addEventListener('submit',e=>{e.preventDefault();const i=f.querySelector('input'),m=f.querySelector('.msg'),t=i.value.replace(/[^\d+]/g,'');
+ if(t.length<10){m.textContent='Enter a phone number we can call.';return}m.textContent='Your email app should open with the request ready to send.';
+ location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Callback request: '+i.value)}&body=${encodeURIComponent('Please call me back on '+i.value)}`;});
+
+/* counters */
+const runCount=el=>{const to=+el.dataset.to,plus=el.hasAttribute('data-plus')?'+':'';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to.toLocaleString('en-GB')+plus;return}
+ const t0=performance.now(),d=1600;const f=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('en-GB')+(p===1?plus:'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const countObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){runCount(e.target);countObs.unobserve(e.target)}},{threshold:.5});
+for(const el of document.querySelectorAll('[data-to]'))countObs.observe(el);
+/* routing */
+const views=['home','services','gallery','about','contact','quote'];
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+const route=()=>{let h=location.hash.slice(1);if(!views.includes(h))h='home';
+for(const v of views)document.getElementById('v-'+v).classList.toggle('on',v===h);
+for(const a of nav.querySelectorAll('a')){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+nav.classList.remove('open');menu.setAttribute('aria-expanded','false');window.scrollTo(0,0);if(h==='quote')render();};
+window.addEventListener('hashchange',route);
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(o))});
+
+/* ---------- price calculator ----------
+   All prices ex VAT, installed. Edit here. */
+const P={
+ cam:{hilookDome:300,hilookTurret:300,hikDome:345,colorvu4:345,colorvu8:400},
+ nvr8:460,nvr16:650,
+ drives:[[4,290],[6,380],[8,490],[10,580]],
+ firstFix:[90,140],
+ hikDoorbell:600,hikPanel:1450,hikIndoor:300,
+ akuOutdoor:550,akuIndoor7:400,akuIndoor10:600,
+ ajaxBase:1400,ajaxSensor:60,
+ wifiAP:360,netPoint:35,
+ switch4:200,switch8:400,
+ low:0.9,high:1.35};
+
+const S={svc:[],ptype:'',cables:'',
+ inCams:0,outCams:0,audio:'',outGrade:'colorvu4',days:'30',
+ icBrand:'hik',doors:1,flats:1,panel:'simple',screen:'7',
+ alarmSensors:0,aps:0,points:0,vat:false};
+
+const has=k=>S.svc.includes(k);
+const steps=()=>['svc','property',...(has('cctv')?['cctv']:[]),...(has('intercom')?['intercom']:[]),...(has('alarm')?['alarm']:[]),...(has('wifi')||has('net')?['wifinet']:[]),'result'];
+let cur=0;
+
+const opt=(name,val,label,sub,type='radio',checked=false)=>`<label class="opt"><input type="${type}" name="${name}" value="${val}" ${checked?'checked':''}><span>${label}${sub?`<small>${sub}</small>`:''}</span></label>`;
+const numRow=(id,label,sub,val,max=99)=>`<div class="num"><div class="t">${label}${sub?`<small>${sub}</small>`:''}</div><div class="stepper"><button type="button" data-d="-1" data-for="${id}" aria-label="Fewer">−</button><input id="${id}" type="number" inputmode="numeric" min="0" max="${max}" value="${val}" aria-label="${label}"><button type="button" data-d="1" data-for="${id}" aria-label="More">+</button></div></div>`;
+
+const STEP={
+svc:()=>`<h3>What do you need?</h3><p class="hint">Pick everything that applies.</p><div class="opts">
+${opt('svc','cctv','CCTV','Cameras and recording','checkbox',has('cctv'))}
+${opt('svc','intercom','Intercom','Video door entry','checkbox',has('intercom'))}
+${opt('svc','alarm','Alarm','Ajax wireless alarm','checkbox',has('alarm'))}
+${opt('svc','wifi','Wi‑Fi','Access points for full coverage','checkbox',has('wifi'))}
+${opt('svc','net','Network points','Cat6 data points','checkbox',has('net'))}</div>`,
+property:()=>`<h3>About the property</h3><p class="hint">What kind of building is it?</p><div class="opts">
+${['HMO','Block of flats','House','Office','Shop or commercial','Other'].map(t=>opt('ptype',t,t,'','radio',S.ptype===t)).join('')}</div>
+<h3 style="margin-top:26px;font-size:20px">Are the cables already in place?</h3><p class="hint">Often done by the electrician during a refurb, called first fix.</p><div class="opts">
+${opt('cables','yes','Yes, cables are ready','We fit and connect','radio',S.cables==='yes')}
+${opt('cables','no','No, we need to run cables','Adds first fix per point','radio',S.cables==='no')}
+${opt('cables','unsure',"I'm not sure",'We price both ways','radio',S.cables==='unsure')}</div>`,
+cctv:()=>`<h3>CCTV</h3><p class="hint">How many cameras, roughly? For larger sites we design the system and quote it for you.</p>
+${numRow('inCams','Indoor cameras','Hallways, stairs, communal areas',S.inCams,40)}
+${numRow('outCams','Outdoor cameras','Entrances, gardens, car parks',S.outCams,40)}
+<h3 style="margin-top:22px;font-size:20px">Do you need audio?</h3><p class="hint">Audio lets you hear what's happening, useful for disputes in shared houses.</p><div class="opts">
+${opt('audio','yes','Yes, with audio','','radio',S.audio==='yes')}${opt('audio','no','No audio needed','Lowest cost indoor domes','radio',S.audio==='no')}</div>
+<h3 style="margin-top:22px;font-size:20px">Outdoor camera quality</h3><div class="opts">
+${opt('outGrade','hilook','Standard','HiLook turret with audio','radio',S.outGrade==='hilook')}
+${opt('outGrade','colorvu4','Colour at night, 4MP','Hikvision ColorVu','radio',S.outGrade==='colorvu4')}
+${opt('outGrade','colorvu8','Colour at night, 8MP','Sharpest detail for faces and plates','radio',S.outGrade==='colorvu8')}</div>
+<h3 style="margin-top:22px;font-size:20px">How long should it keep recordings?</h3><div class="opts">
+${opt('days','30','30 days','Recommended','radio',S.days==='30')}${opt('days','14','14 days','Smaller hard drive','radio',S.days==='14')}</div>`,
+intercom:()=>`<h3>Intercom</h3><p class="hint">Which system would you like?</p><div class="opts">
+${opt('icBrand','hik','Hikvision','','radio',S.icBrand==='hik')}${opt('icBrand','aku','Akuvox','','radio',S.icBrand==='aku')}${opt('icBrand','unsure','Not sure','We\'ll recommend one','radio',S.icBrand==='unsure')}</div>
+${numRow('doors','Entrance doors','Doors with a door panel',S.doors,10)}
+${numRow('flats','Indoor screens','One per flat, room or office',S.flats,120)}
+${S.icBrand!=='aku'?`<h3 style="margin-top:22px;font-size:20px">Door panel type</h3><div class="opts">
+${opt('panel','simple','Video doorbell','Call button and camera','radio',S.panel==='simple')}
+${opt('panel','full','Keypad, camera and fob reader','For larger buildings','radio',S.panel==='full')}</div>`:''}
+${S.icBrand==='aku'?`<h3 style="margin-top:22px;font-size:20px">Indoor screen size</h3><div class="opts">${opt('screen','7','7 inch','','radio',S.screen==='7')}${opt('screen','10','10 inch','','radio',S.screen==='10')}</div>`:''}`,
+alarm:()=>`<h3>Ajax alarm</h3><p class="hint">The starter system includes the hub, a siren and a set of motion and door sensors.</p>
+${numRow('alarmSensors','Extra sensors','Rooms, doors or windows beyond the starter kit',S.alarmSensors,60)}`,
+wifinet:()=>`<h3>Wi‑Fi and network</h3><p class="hint">We fit professional access points. A typical floor of a house needs one; larger floors or thick walls may need more.</p>
+${has('wifi')?numRow('aps','Wi‑Fi access points','How many do you think you need?',S.aps,40):''}
+${has('net')?numRow('points','Network points','Wired data sockets',S.points,96):''}
+${has('wifi')?'<p class="note">Not sure? Choose your best guess. We check coverage at the survey, and you can send us a floor plan.</p>':''}`,
+result:()=>{const c=calc();return `<h3>${c.custom?'A larger system: we\'ll design it for you':'Your estimate is ready'}</h3>
+<p class="hint">${c.custom?'We regularly install systems with 100+ cameras. Sites this size are designed individually, so leave your details and we\'ll call to arrange a survey and a full quote.':'Leave your details and we\'ll call to book a free site survey. Have a floor plan? Attach it when your email or WhatsApp opens.'}</p>
+<form id="qform" novalidate>
+<div class="row2"><label>Your name<input id="q-name" autocomplete="name"></label><label>Phone<input id="q-tel" type="tel" autocomplete="tel"></label></div>
+<div class="row2"><label>Email<input id="q-email" type="email" autocomplete="email"></label><label>Postcode<input id="q-pc" autocomplete="postal-code"></label></div>
+<label>Anything else?<textarea id="q-msg" rows="3"></textarea></label>
+<p class="err" id="q-err" role="alert"></p>
+<div class="qnav" style="justify-content:flex-start;margin-top:0"><button class="btn btn-blue" type="submit" data-via="email">Send by email</button><button class="btn btn-line" type="submit" data-via="wa">Send on WhatsApp</button></div>
+<p class="note">Your answers and estimate are included. You can also call 020 3633 1911.</p>
+</form>`}};
+
+function drivesFor(tb){ // cheapest single or pair covering tb
+ let best=null;const D=P.drives;
+ for(const a of D){if(a[0]>=tb&&(!best||a[1]<best.cost))best={cost:a[1],label:a[0]+'TB'}}
+ for(const a of D)for(const b of D){if(a[0]+b[0]>=tb){const c=a[1]+b[1];if(!best||c<best.cost)best={cost:c,label:a[0]+'TB + '+b[0]+'TB'}}}
+ return best;}
+
+function calc(){
+ const L=[];let lo=0,hi=0,ports=0,custom=false;
+ const add=(t,l,h=l)=>{L.push([t,l,h]);lo+=l;hi+=h};
+ const ffAll=S.cables==='no',ffMaybe=S.cables==='unsure';
+ let pts=0;
+ if(has('cctv')){const ic=S.inCams,oc=S.outCams,n=ic+oc;
+  if(n>16)custom=true;
+  else if(n>0){
+   const inP=S.audio==='no'?P.cam.hilookDome:P.cam.hikDome,inName=S.audio==='no'?'HiLook vandal-proof dome':'Hikvision vandal-proof dome with audio';
+   if(ic)add(`${ic} × ${inName}`,ic*inP);
+   const g={hilook:[P.cam.hilookTurret,'HiLook turret with audio'],colorvu4:[P.cam.colorvu4,'Hikvision ColorVu 4MP'],colorvu8:[P.cam.colorvu8,'Hikvision ColorVu 8MP']}[S.outGrade];
+   if(oc)add(`${oc} × ${g[1]}`,oc*g[0]);
+   add('Recorder and system setup',n<=8?P.nvr8:P.nvr16);
+   const d=drivesFor(Math.max(2,Math.ceil(n*(S.days==='30'?1:0.5))));add(`Storage for ${S.days} days (${d.label})`,d.cost);
+   pts+=n;}}
+ if(has('intercom')){const br=S.icBrand==='aku'?'aku':'hik';const dr=S.doors,fl=S.flats;
+  if(br==='hik'){const pp=S.panel==='full'?P.hikPanel:P.hikDoorbell;if(dr)add(`${dr} × Hikvision ${S.panel==='full'?'keypad, camera and fob panel':'video doorbell'}`,dr*pp);if(fl)add(`${fl} × Hikvision indoor screen`,fl*P.hikIndoor);}
+  else{const pp=P.akuOutdoor;const ip=S.screen==='10'?P.akuIndoor10:P.akuIndoor7;if(dr)add(`${dr} × Akuvox door panel`,dr*pp);if(fl)add(`${fl} × Akuvox ${S.screen} inch indoor screen`,fl*ip);}
+  ports+=dr+fl;pts+=dr+fl;}
+ if(has('alarm')){add('Ajax starter alarm system',P.ajaxBase);if(S.alarmSensors)add(`${S.alarmSensors} × extra Ajax sensor`,S.alarmSensors*P.ajaxSensor);}
+ if(has('wifi')&&S.aps){add(`${S.aps} × Wi‑Fi access point`,S.aps*P.wifiAP);ports+=S.aps;pts+=S.aps;}
+ if(has('net')&&S.points){add(`${S.points} × network point`,S.points*P.netPoint);pts+=S.points;}
+ if(ports){let r=ports,sw=[];while(r>8){sw.push(8);r-=8}sw.push(r>4?8:4);const c=sw.reduce((s,x)=>s+(x===8?P.switch8:P.switch4),0);add(`PoE switch${sw.length>1?'es':''} (${sw.map(x=>x+'-port').join(', ')})`,c);}
+ if(pts&&(ffAll||ffMaybe)){add(`First fix cabling, ${pts} points${ffMaybe?' (if needed)':''}`,ffMaybe?0:pts*P.firstFix[0],pts*P.firstFix[1]);}
+ const r50=x=>Math.round(x/50)*50;
+ return{L,lo:r50(lo*P.low),hi:r50(hi*P.high),custom,empty:!L.length};}
+
+function paint(){const c=calc(),m=S.vat?1.2:1;
+ const R=document.getElementById('range'),V=document.getElementById('vatline'),U=document.getElementById('lines');
+ if(c.custom){R.textContent='Tailored quote';V.textContent='Larger systems are designed and priced for your site'}
+ else if(c.empty){R.textContent='£0';V.textContent='Add your systems to see a price'}
+ else{R.textContent=gbp(c.lo*m)+' – '+gbp(c.hi*m);V.textContent=S.vat?'Including VAT at 20%':'Excluding VAT'}
+ U.innerHTML=c.L.map(([t,l,h])=>`<li><span>${esc(t)}</span><span>${l===h?gbp(l*m):gbp(l*m)+'–'+gbp(h*m)}</span></li>`).join('');}
+
+function read(){const q=document.getElementById('qstep');
+ const v=n=>{const e=q.querySelector(`input[name=${n}]:checked`);return e?e.value:null};
+ const num=id=>{const e=document.getElementById(id);return e?Math.max(0,Math.min(+e.max||999,parseInt(e.value)||0)):null};
+ const st=steps()[cur];
+ if(st==='svc')S.svc=[...q.querySelectorAll('input[name=svc]:checked')].map(e=>e.value);
+ if(st==='property'){S.ptype=v('ptype')||'';S.cables=v('cables')||''}
+ if(st==='cctv'){S.inCams=num('inCams');S.outCams=num('outCams');S.audio=v('audio')||'';S.outGrade=v('outGrade')||S.outGrade;S.days=v('days')||S.days}
+ if(st==='intercom'){S.icBrand=v('icBrand')||S.icBrand;S.doors=num('doors');S.flats=num('flats');S.panel=v('panel')||S.panel;S.screen=v('screen')||S.screen}
+ if(st==='alarm')S.alarmSensors=num('alarmSensors');
+ if(st==='wifinet'){if(has('wifi'))S.aps=num('aps');if(has('net'))S.points=num('points')}}
+
+function check(){const st=steps()[cur];
+ if(st==='svc'&&!S.svc.length)return'Choose at least one system.';
+ if(st==='property'&&(!S.ptype||!S.cables))return'Choose the building type and whether cables are ready.';
+ if(st==='cctv'&&(S.inCams+S.outCams===0))return'Add at least one camera.';
+ if(st==='cctv'&&!S.audio)return'Choose whether you need audio.';
+ if(st==='intercom'&&S.doors<1)return'Add at least one entrance door.';
+ if(st==='wifinet'&&has('wifi')&&S.aps<1)return'Add at least one access point.';
+ if(st==='wifinet'&&has('net')&&!has('wifi')&&S.points<1)return'Add at least one network point.';
+ return'';}
+
+function render(){const s=steps();if(cur>=s.length)cur=s.length-1;
+ document.getElementById('prog').innerHTML=s.map((_,i)=>`<i class="${i<=cur?'done':''}"></i>`).join('');
+ const q=document.getElementById('qstep');q.innerHTML=STEP[s[cur]]();
+ document.getElementById('qerr').textContent='';
+ document.getElementById('back').style.visibility=cur?'visible':'hidden';
+ document.getElementById('next').style.display=s[cur]==='result'?'none':'';
+ document.getElementById('next').textContent=s[cur+1]==='result'?'See my price':'Next';
+ paint();
+ const f=document.getElementById('qform');if(f)f.addEventListener('submit',sendQuote);}
+
+const qs=document.getElementById('qstep');
+qs.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=document.getElementById(b.dataset.for);i.value=Math.max(0,Math.min(+i.max,(parseInt(i.value)||0)+ +b.dataset.d));read();paint();});
+qs.addEventListener('input',()=>{read();paint();document.getElementById('qerr').textContent=''});
+qs.addEventListener('change',e=>{read();if(e.target.name==='icBrand'){render()}else paint()});
+document.getElementById('next').addEventListener('click',()=>{read();const m=check();if(m){document.getElementById('qerr').textContent=m;return}cur++;render();document.querySelector('.qbox').scrollIntoView({block:'start'})});
+document.getElementById('back').addEventListener('click',()=>{read();if(cur>0)cur--;render()});
+const setVat=v=>{S.vat=v;document.getElementById('exv').setAttribute('aria-pressed',String(!v));document.getElementById('incv').setAttribute('aria-pressed',String(v));paint()};
+document.getElementById('exv').addEventListener('click',()=>setVat(false));
+document.getElementById('incv').addEventListener('click',()=>setVat(true));
+
+const send=(via,subject,body)=>{const url=via==='wa'?waUrl(subject+'\n\n'+body):`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;location.href=url;};
+const val=id=>document.getElementById(id).value.trim();
+function sendQuote(e){e.preventDefault();const via=e.submitter&&e.submitter.dataset.via||'email';
+ const err=document.getElementById('q-err');if(!val('q-name')||!val('q-tel')){err.textContent='Add your name and phone number so we can call you.';return}
+ const c=calc();const lines=c.L.map(([t,l,h])=>`- ${t}: ${l===h?gbp(l):gbp(l)+'–'+gbp(h)}`).join('\n');
+ const body=`Name: ${val('q-name')}\nPhone: ${val('q-tel')}\nEmail: ${val('q-email')||'-'}\nPostcode: ${val('q-pc')||'-'}\nProperty: ${S.ptype}\nCables ready: ${S.cables}\n\nEstimate (ex VAT): ${c.custom?'Personal quote needed':gbp(c.lo)+' – '+gbp(c.hi)}\n${lines}\n\nNotes: ${val('q-msg')||'-'}`;
+ err.textContent='';send(via,'Website price request: '+S.svc.join(', '),body);}
+document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();const via=e.submitter&&e.submitter.dataset.via||'email';const err=document.getElementById('c-err');
+ if(!val('c-name')||(!val('c-tel')&&!val('c-email'))){err.textContent='Add your name and a phone number or email.';return}err.textContent='';
+ send(via,'Website enquiry: '+val('c-type'),`Name: ${val('c-name')}\nPhone: ${val('c-tel')||'-'}\nEmail: ${val('c-email')||'-'}\nPostcode: ${val('c-pc')||'-'}\nRequest: ${val('c-type')}\n\n${val('c-msg')}`);});
+
+route();
+}
+</script>
+</body>
+</html>
