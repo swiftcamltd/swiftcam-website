@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://swiftcam.uk/sitemap.xml
