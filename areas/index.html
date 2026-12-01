@@ -79,6 +79,33 @@
 </div>
 <figure class="shot"><img src="/img/proj-aylesbury.jpg" alt="Curved brick residential building above shops in Aylesbury" width="684" height="513" loading="lazy" decoding="async"><figcaption><b>Aylesbury</b>: 111 flats with 60 cameras and full access control.</figcaption></figure>
 </div></section>
+<section class="band" aria-labelledby="map-h"><div class="wrap">
+<h2 id="map-h">Places we've surveyed, quoted and installed</h2>
+<p class="lead">Every dot is a postcode area where we've visited, quoted or installed. Bigger, darker dots mean more work there. We show postcode areas only, never addresses.</p>
+<div id="jobmap" role="img" aria-label="Map of postcode areas across London and the South East where Swift Cam has worked" style="height:min(70vh,560px);border-radius:18px;overflow:hidden;border:1px solid var(--line,#d6e2f0);background:#e8eef6"></div>
+<p class="mapstats" id="mapstats" style="margin-top:12px;color:var(--muted,#5b6b82);font-size:15px"></p>
+</div></section>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script>
+window.addEventListener('load',function(){
+var P=[["N16", 10, 6112, 51.563, -0.075], ["E5", 5, 14755, 51.56, -0.055], ["N4", 4, 7798, 51.57, -0.105], ["SL1", 2, 19000, 51.515, -0.61], ["SE6", 2, 17978, 51.44, -0.02], ["N15", 2, 5702, 51.582, -0.075], ["EN3", 2, 5592, 51.66, -0.035], ["CR0", 2, 3001, 51.373, -0.09], ["E8", 2, 2975, 51.543, -0.065], ["BR3", 2, 5628, 51.405, -0.03], ["RG12", 2, 5628, 51.405, -0.75], ["SW16", 2, 5628, 51.42, -0.125], ["HP20", 1, 38766, 51.82, -0.805], ["UB4", 1, 16680, 51.52, -0.42], ["SE13", 1, 13974, 51.458, -0.01], ["RG1", 1, 9025, 51.455, -0.97], ["SL6", 1, 5520, 51.522, -0.725], ["N7", 1, 4216, 51.553, -0.117], ["KT17", 1, 3970, 51.35, -0.245], ["UB6", 1, 3120, 51.535, -0.345], ["W9", 1, 3076, 51.527, -0.198], ["WD3", 1, 2832, 51.64, -0.47], ["SE28", 1, 1897, 51.505, 0.11], ["TW16", 1, 1862, 51.415, -0.415], ["SE9", 1, 1660, 51.445, 0.055], ["SW1V", 1, 1530, 51.49, -0.14], ["SW17", 1, 1320, 51.428, -0.165], ["E9", 1, 1085, 51.545, -0.045], ["N19", 1, 1010, 51.565, -0.13], ["KT3", 1, 870, 51.4, -0.255], ["BH1", 1, 250, 50.722, -1.865], ["BN11", 1, 2814, 50.815, -0.375], ["BR5", 1, 2814, 51.39, 0.105], ["CB9", 1, 2814, 52.083, 0.437], ["NG1", 1, 2814, 52.953, -1.15], ["SE18", 1, 2814, 51.483, 0.075], ["SS8", 1, 2814, 51.522, 0.585], ["TW15", 1, 2814, 51.43, -0.46], ["TW20", 1, 2814, 51.43, -0.545], ["UB7", 1, 2814, 51.5, -0.47]];
+if(!window.L){document.getElementById('jobmap').innerHTML='<p style="padding:20px">Map could not load.</p>';return}
+var m=L.map('jobmap',{scrollWheelZoom:false,zoomControl:true});
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:14,minZoom:5,attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(m);
+var maxV=Math.max.apply(null,P.map(function(p){return p[2]})),maxJ=Math.max.apply(null,P.map(function(p){return p[1]}));
+var shades=['#7cc4f0','#4cc3ff','#2f86d0','#1e5fa8','#0d2b5e'];
+var b=[];var total=0;
+P.forEach(function(p){total+=p[1];
+ var r=7+Math.sqrt(p[2]/maxV)*26,s=shades[Math.min(4,Math.round((p[1]-1)/Math.max(1,maxJ-1)*4))];
+ L.circleMarker([p[3],p[4]],{radius:r,color:'#fff',weight:1.5,fillColor:s,fillOpacity:.78}).addTo(m)
+  .bindTooltip('<b>'+p[0]+'</b><br>'+p[1]+(p[1]>1?' jobs':' job'),{direction:'top'});
+ b.push([p[3],p[4]]);});
+m.fitBounds(L.latLngBounds(b).pad(0.08));
+m.once('focus',function(){m.scrollWheelZoom.enable()});
+document.getElementById('mapstats').textContent=total+' jobs across '+P.length+' postcode areas, and counting.';
+});
+</script>
 <section class="band" aria-labelledby="work-h"><div class="wrap"><h2 id="work-h">Example projects</h2><p class="lead">Project visualisations and photos from our engineers. See more in our <a href="/#gallery" style="color:var(--link);font-weight:600">gallery</a>.</p><div class="shots"><figure class="shot"><img src="/img/proj-front.jpg" alt="New-build residential block in Hayes, front view (developer&#x27;s visualisation)" width="1350" height="1080" loading="lazy" decoding="async"><figcaption><b>Hayes</b>: new-build residential block with 75 video intercom stations and around 100 cameras. Developer's visualisation.</figcaption></figure><figure class="shot"><img src="/img/work/t/cctv-50.jpg" alt="Three turret cameras on a conduit run around a Victorian brick corner in London" width="576" height="720" loading="lazy" decoding="async"><figcaption>Turret cameras on a Victorian brick corner.</figcaption></figure><figure class="shot"><img src="/img/work/t/intercom-06.jpg" alt="Video door entry panel on a mosaic-tiled entrance wall" width="720" height="480" loading="lazy" decoding="async"><figcaption>Video door entry panel on a mosaic-tiled entrance.</figcaption></figure></div></div></section>
 
 <section class="cta-band band"><div class="wrap">
