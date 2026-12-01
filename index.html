@@ -360,21 +360,17 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddin
 </div></section>
 
 <section class="band" aria-labelledby="hmap-h"><div class="wrap">
-<div class="ghead" style="margin-top:0"><div><h2 id="hmap-h">Where we've worked</h2><p class="lead" style="margin:6px 0 0"><span id="hmapstat">Jobs</span> across London and the South East. Every dot is a postcode area: the bigger and darker, the more work there.</p></div><a class="btn btn-line" href="/areas/#map-h">Explore the full map</a></div>
+<div class="ghead" style="margin-top:0"><div><h2 id="hmap-h">Where we've worked</h2><p class="lead" style="margin:6px 0 0">From single homes to whole developments, across London and the South East. Check out all the areas we've worked in.</p></div><a class="btn btn-line" href="/areas/#map-h">Explore the full map</a></div>
 <a href="/areas/#map-h" aria-label="Open the full map of areas we've worked in" style="display:block"><div id="hmap" style="height:min(55vh,420px);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#e8eef6"></div></a>
 </div></section>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 <script src="/js/jobs.js" defer></script>
-<script>
-window.addEventListener('load',function(){var P=window.JOBS||[],el=document.getElementById('hmap');if(!el||!window.L||!P.length)return;
-var m=L.map(el,{dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,zoomControl:false,attributionControl:true});
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:14,attribution:'&copy; OpenStreetMap'}).addTo(m);
-var maxV=Math.max.apply(null,P.map(function(p){return p[2]})),maxJ=Math.max.apply(null,P.map(function(p){return p[1]})),sh=['#7cc4f0','#4cc3ff','#2f86d0','#1e5fa8','#0d2b5e'],b=[],t=0;
-P.forEach(function(p){t+=p[1];L.circleMarker([p[3],p[4]],{radius:6+Math.sqrt(p[2]/maxV)*22,color:'#fff',weight:1.5,fillColor:sh[Math.min(4,Math.round((p[1]-1)/Math.max(1,maxJ-1)*4))],fillOpacity:.78,interactive:false}).addTo(m);b.push([p[3],p[4]])});
-m.fitBounds(L.latLngBounds(b).pad(0.05));document.getElementById('hmapstat').textContent=t+' jobs in '+P.length+' postcode areas';
-var fix=function(){m.invalidateSize();m.fitBounds(L.latLngBounds(b).pad(0.05))};window.addEventListener('hashchange',function(){setTimeout(fix,50)});});
-</script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+<style>.scl-pin{background:none;border:0}.scl-cluster{background:none}.scl-cluster div{border-radius:50%;background:rgba(47,134,208,.28);display:grid;place-items:center}.scl-cluster span{display:grid;place-items:center;width:72%;height:72%;border-radius:50%;background:#0d2b5e;color:#fff;font:700 14px/1 Figtree,Arial,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.25)}</style>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin="" defer></script>
+<script src="/js/jobmap.js" defer></script>
+<script>window.addEventListener('load',function(){var m=window.SCLMap&&SCLMap(document.getElementById('hmap'),{static:true,map:{dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,zoomControl:false}});if(m)window.addEventListener('hashchange',function(){setTimeout(m._sclFit,50)})});</script>
 
 <section class="band" style="padding-bottom:0"><div class="wrap">
 <h2>Who we work with</h2>

@@ -81,32 +81,17 @@
 </div></section>
 <section class="band" aria-labelledby="map-h"><div class="wrap">
 <h2 id="map-h">Places we've surveyed, quoted and installed</h2>
-<p class="lead">Every dot is a postcode area where we've visited, quoted or installed. Bigger, darker dots mean more work there. We show postcode areas only, never addresses.</p>
+<p class="lead">Every pin is a job we've surveyed, quoted or installed. Zoom in to explore. Pins are placed within the postcode area only, never at an actual address.</p>
 <div id="jobmap" role="img" aria-label="Map of postcode areas across London and the South East where Swift Cam has worked" style="height:min(70vh,560px);border-radius:18px;overflow:hidden;border:1px solid var(--line,#d6e2f0);background:#e8eef6"></div>
-<p class="mapstats" id="mapstats" style="margin-top:12px;color:var(--muted,#5b6b82);font-size:15px"></p>
 </div></section>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 <script src="/js/jobs.js" defer></script>
-<script>
-window.addEventListener('load',function(){
-var P=window.JOBS||[];
-if(!window.L){document.getElementById('jobmap').innerHTML='<p style="padding:20px">Map could not load.</p>';return}
-var m=L.map('jobmap',{scrollWheelZoom:false,zoomControl:true});
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:14,minZoom:5,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);
-var maxV=Math.max.apply(null,P.map(function(p){return p[2]})),maxJ=Math.max.apply(null,P.map(function(p){return p[1]}));
-var shades=['#7cc4f0','#4cc3ff','#2f86d0','#1e5fa8','#0d2b5e'];
-var b=[];var total=0;
-P.forEach(function(p){total+=p[1];
- var r=7+Math.sqrt(p[2]/maxV)*26,s=shades[Math.min(4,Math.round((p[1]-1)/Math.max(1,maxJ-1)*4))];
- L.circleMarker([p[3],p[4]],{radius:r,color:'#fff',weight:1.5,fillColor:s,fillOpacity:.78}).addTo(m)
-  .bindTooltip('<b>'+p[0]+'</b><br>'+p[1]+(p[1]>1?' jobs':' job'),{direction:'top'});
- b.push([p[3],p[4]]);});
-m.fitBounds(L.latLngBounds(b).pad(0.08));
-m.once('focus',function(){m.scrollWheelZoom.enable()});
-document.getElementById('mapstats').textContent=total+' jobs across '+P.length+' postcode areas, and counting.';
-});
-</script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+<style>.scl-pin{background:none;border:0}.scl-cluster{background:none}.scl-cluster div{border-radius:50%;background:rgba(47,134,208,.28);display:grid;place-items:center}.scl-cluster span{display:grid;place-items:center;width:72%;height:72%;border-radius:50%;background:#0d2b5e;color:#fff;font:700 14px/1 Figtree,Arial,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.25)}</style>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin="" defer></script>
+<script src="/js/jobmap.js" defer></script>
+<script>window.addEventListener('load',function(){if(!SCLMap(document.getElementById('jobmap'))){document.getElementById('jobmap').innerHTML='<p style="padding:20px">Map could not load.</p>'}});</script>
 <section class="band" aria-labelledby="work-h"><div class="wrap"><h2 id="work-h">Example projects</h2><p class="lead">Project visualisations and photos from our engineers. See more in our <a href="/#gallery" style="color:var(--link);font-weight:600">gallery</a>.</p><div class="shots"><figure class="shot"><img src="/img/proj-front.jpg" alt="New-build residential block in Hayes, front view (developer&#x27;s visualisation)" width="1350" height="1080" loading="lazy" decoding="async"><figcaption><b>Hayes</b>: new-build residential block with 75 video intercom stations and around 100 cameras. Developer's visualisation.</figcaption></figure><figure class="shot"><img src="/img/work/t/cctv-50.jpg" alt="Three turret cameras on a conduit run around a Victorian brick corner in London" width="576" height="720" loading="lazy" decoding="async"><figcaption>Turret cameras on a Victorian brick corner.</figcaption></figure><figure class="shot"><img src="/img/work/t/intercom-06.jpg" alt="Video door entry panel on a mosaic-tiled entrance wall" width="720" height="480" loading="lazy" decoding="async"><figcaption>Video door entry panel on a mosaic-tiled entrance.</figcaption></figure></div></div></section>
 
 <section class="cta-band band"><div class="wrap">
