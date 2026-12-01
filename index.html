@@ -612,7 +612,7 @@ const P={
  ajaxBase:1400,ajaxSensor:60,
  wifiAP:360,netPoint:35,
  switch4:200,switch8:400,
- low:0.9,high:1.35};
+ low:1,high:1.05};
 
 const S={svc:[],ptype:'',cables:'',
  inCams:0,outCams:0,audio:'',outGrade:'colorvu4',days:'30',
@@ -705,8 +705,8 @@ function calc(){
  if(has('net')&&S.points){add(`${S.points} × network point`,S.points*P.netPoint);pts+=S.points;}
  if(ports){let r=ports,sw=[];while(r>8){sw.push(8);r-=8}sw.push(r>4?8:4);const c=sw.reduce((s,x)=>s+(x===8?P.switch8:P.switch4),0);add(`PoE switch${sw.length>1?'es':''} (${sw.map(x=>x+'-port').join(', ')})`,c);}
  if(pts&&(ffAll||ffMaybe)){add(`First fix cabling, ${pts} points${ffMaybe?' (if needed)':''}`,ffMaybe?0:pts*P.firstFix[0],pts*P.firstFix[1]);}
- const r50=x=>Math.round(x/50)*50;
- return{L,lo:r50(lo*P.low),hi:r50(hi*P.high),custom,empty:!L.length};}
+ const dn=x=>Math.floor(x/10)*10,up=x=>Math.ceil(x/10)*10;
+ return{L,lo:dn(lo*P.low),hi:up(hi*P.high),custom,empty:!L.length};}
 
 function paint(){const c=calc(),m=S.vat?1.2:1;
  const R=document.getElementById('range'),V=document.getElementById('vatline'),U=document.getElementById('lines');
