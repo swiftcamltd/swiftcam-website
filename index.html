@@ -117,6 +117,7 @@ p{margin:0}a{color:inherit}
 .wcard{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px}
 .wcard h3{font-size:22px;margin:14px 0 6px}.wcard p{color:var(--muted)}
 .wcard .ic{width:48px;height:48px;border-radius:12px;background:var(--blue);display:grid;place-items:center}.wcard .ic svg{width:26px;height:26px}
+.wcard .hikbadge{height:48px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;background:#fff;border:1px solid var(--line)}.wcard .hikbadge img{height:20px;width:auto;display:block}
 .cb{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;max-width:520px}
 .cb input{flex:1 1 220px;background:#fff;color:#0c1f3d;border-color:transparent}
 .cb .msg{flex-basis:100%;color:#c3d6ef;font-size:15px;min-height:1.3em}
@@ -525,13 +526,13 @@ document.getElementById('svcCards').innerHTML=SVC.slice(0,6).map(s=>`<div class=
 document.getElementById('svcList').innerHTML=SVC.map(s=>`<div class="svc"><div><div class="card" style="padding:0;background:none;border:0"><div class="ic">${ic(s[0])}</div></div><h2 style="margin-top:14px">${s[1]}</h2></div><div><p class="lead" style="margin-top:0">${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
 
 
-const WHY=[['alarm','Hikvision Gold Partner','Direct access to Hikvision support and the full product range, from single cameras to enterprise systems.'],
+const WHY=[['hik','Hikvision Gold Partner','Direct access to Hikvision support and the full product range, from single cameras to enterprise systems.'],
 ['key','Our own vetted engineers','Every installer is directly employed and vetted. No subcontractors turning up on your site.'],
 ['fix','Warranty on every job','Every installation comes with a warranty, and we come back if anything needs attention.'],
 ['net','Jobs big and small','From a single doorbell or camera to systems with 100+ cameras, every job gets the same care.'],
 ['wifi','No monthly contracts','You own your system. Call us when you need us; no subscriptions to keep paying.'],
 ['door','Set up before we leave','App access configured for owners, managers and site staff, and shown to whoever needs it.']];
-document.getElementById('whyCards').innerHTML=WHY.map(w=>`<div class="wcard"><div class="ic">${ic(w[0])}</div><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('');
+document.getElementById('whyCards').innerHTML=WHY.map(w=>`<div class="wcard">${w[0]==='hik'?'<div class="hikbadge"><img src="img/hikvision.png" alt="Hikvision"></div>':`<div class="ic">${ic(w[0])}</div>`}<h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('');
 const rail=(items)=>{const one=items.map(([img,name])=>`<div class="tile">${img?`<img src="img/${img}" alt="${name}">`:`<b>${name}</b>`}</div>`).join('');
 return one+items.map(([img,name])=>`<div class="tile" aria-hidden="true">${img?`<img src="img/${img}" alt="">`:`<b>${name}</b>`}</div>`).join('')};
 const clients=[['seal.png','Seal Housing'],['goldwaters.png','Goldwaters Group'],['klifer.png','Klifer Developments'],['cromwood.jpg','Cromwood Housing Group'],['lands.png','Lands Partners'],['maple.png','Maple Property Group']];
