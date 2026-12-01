@@ -10,12 +10,17 @@
 <meta property="og:title" content="Swift Cam Ltd | CCTV &amp; Security Installers in London">
 <meta property="og:description" content="CCTV, intercom, door entry, access control, alarms and Wi‑Fi installed across London. Get an instant price.">
 <meta property="og:url" content="https://swiftcam.uk/">
-<meta property="og:image" content="https://swiftcam.uk/img/work/cctv-01.jpg">
+<meta property="og:image" content="https://swiftcam.uk/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Swift Cam Limited logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://swiftcam.uk/img/og.jpg">
 <meta name="geo.region" content="GB-LND">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","additionalType":"https://schema.org/HomeAndConstructionBusiness",
 "name":"Swift Cam Ltd","alternateName":["Swift Cam Limited","SCL","SwiftCam"],"url":"https://swiftcam.uk/",
-"logo":"https://swiftcam.uk/img/logo.png","image":"https://swiftcam.uk/img/work/cctv-01.jpg",
+"logo":"https://swiftcam.uk/img/logo.png","image":"https://swiftcam.uk/img/og.jpg",
 "telephone":"+442036331911","email":"sales@swiftcam.uk",
 "address":{"@type":"PostalAddress","addressLocality":"London","postalCode":"E5","addressCountry":"GB"},
 "areaServed":[{"@type":"City","name":"London"},{"@type":"AdministrativeArea","name":"Greater London"}],
@@ -246,6 +251,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddin
 .lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%;margin-top:-26px}.lb .nx{right:18px;top:50%;margin-top:-26px}
 @media(max-width:600px){.lb{padding:12px}.lb .pv,.lb .nx{top:auto;bottom:14px;margin:0}.lb img{max-height:calc(100vh - 190px)}}
 @media(prefers-reduced-motion:reduce){.pc{animation:none;opacity:1}.pc,.pc .cap,.gfeat img{transition:none}}
+.callout{margin-top:14px;padding:14px 16px;border-radius:12px;background:light-dark(#fff6e5,#3a2a07);border:1px solid #f4a62a;font-size:15px;line-height:1.45}.cabnote{color:#f4a62a;font-weight:600;font-size:14px;margin:8px 0 0}.cabnote:empty{display:none}
 </style>
 </head>
 <body>
@@ -472,6 +478,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddin
 <p class="vat" id="vatline">Add your systems to see a price</p>
 <div class="toggle" role="group" aria-label="Show prices"><button type="button" id="exv" aria-pressed="true">Ex VAT</button><button type="button" id="incv" aria-pressed="false">Inc VAT</button></div>
 <ul id="lines"></ul>
+<p class="cabnote" id="cabnote"></p>
 <p class="big-note">A guide range based on your answers. Your final price is confirmed after a free site survey.</p>
 </aside>
 </div></div>
@@ -638,7 +645,8 @@ ${['HMO','Block of flats','House','Office','Shop or commercial','Other'].map(t=>
 <h3 style="margin-top:26px;font-size:20px">Are the cables already in place?</h3><p class="hint">Often done by the electrician during a refurb, called first fix.</p><div class="opts">
 ${opt('cables','yes','Yes, cables are ready','We fit and connect','radio',S.cables==='yes')}
 ${opt('cables','no','No, we need to run cables','Adds first fix per point','radio',S.cables==='no')}
-${opt('cables','unsure',"I'm not sure",'We price both ways','radio',S.cables==='unsure')}</div>`,
+${opt('cables','unsure',"I'm not sure",'We leave cabling out and confirm at the survey','radio',S.cables==='unsure')}</div>
+${S.cables==='unsure'?'<div class="callout" role="note"><b>Worth checking if you can.</b> Whether cables are already in place makes a big difference to the price. If you\'re still not sure, we\'ll leave cabling out of your estimate. It may be extra at £'+P.firstFix[0]+' per point, and we\'ll confirm it at the survey.</div>':''}`,
 cctv:()=>`<h3>CCTV</h3><p class="hint">How many cameras, roughly? For larger sites we design the system and quote it for you.</p>
 ${numRow('inCams','Indoor cameras','Hallways, stairs, communal areas',S.inCams,40)}
 ${numRow('outCams','Outdoor cameras','Entrances, gardens, car parks',S.outCams,40)}
@@ -704,15 +712,17 @@ function calc(){
  if(has('wifi')&&S.aps){add(`${S.aps} × Wi‑Fi access point`,S.aps*P.wifiAP);ports+=S.aps;pts+=S.aps;}
  if(has('net')&&S.points){add(`${S.points} × network point`,S.points*P.netPoint);pts+=S.points;}
  if(ports){let r=ports,sw=[];while(r>8){sw.push(8);r-=8}sw.push(r>4?8:4);const c=sw.reduce((s,x)=>s+(x===8?P.switch8:P.switch4),0);add(`PoE switch${sw.length>1?'es':''} (${sw.map(x=>x+'-port').join(', ')})`,c);}
- if(pts&&(ffAll||ffMaybe)){add(`First fix cabling, ${pts} points${ffMaybe?' (if needed)':''}`,ffMaybe?0:pts*P.firstFix[0],pts*P.firstFix[1]);}
+ if(pts&&ffAll){add(`First fix cabling, ${pts} points`,pts*P.firstFix[0],pts*P.firstFix[1]);}
+ const cabNote=pts&&ffMaybe?`Cabling not included. If cables need running, add £${P.firstFix[0]} per point (${pts} points).`:'';
  const dn=x=>Math.floor(x/10)*10,up=x=>Math.ceil(x/10)*10;
- return{L,lo:dn(lo*P.low),hi:up(hi*P.high),custom,empty:!L.length};}
+ return{L,lo:dn(lo*P.low),hi:up(hi*P.high),custom,empty:!L.length,cabNote};}
 
 function paint(){const c=calc(),m=S.vat?1.2:1;
  const R=document.getElementById('range'),V=document.getElementById('vatline'),U=document.getElementById('lines');
  if(c.custom){R.textContent='Tailored quote';V.textContent='Larger systems are designed and priced for your site'}
  else if(c.empty){R.textContent='£0';V.textContent='Add your systems to see a price'}
  else{R.textContent=gbp(c.lo*m)+' – '+gbp(c.hi*m);V.textContent=S.vat?'Including VAT at 20%':'Excluding VAT'}
+ document.getElementById('cabnote').textContent=c.custom?'':c.cabNote;
  U.innerHTML=c.L.map(([t,l,h])=>`<li><span>${esc(t)}</span><span>${l===h?gbp(l*m):gbp(l*m)+'–'+gbp(h*m)}</span></li>`).join('');}
 
 function read(){const q=document.getElementById('qstep');
@@ -749,7 +759,7 @@ function render(){const s=steps();if(cur>=s.length)cur=s.length-1;
 const qs=document.getElementById('qstep');
 qs.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=document.getElementById(b.dataset.for);i.value=Math.max(0,Math.min(+i.max,(parseInt(i.value)||0)+ +b.dataset.d));read();paint();});
 qs.addEventListener('input',()=>{read();paint();document.getElementById('qerr').textContent=''});
-qs.addEventListener('change',e=>{read();if(e.target.name==='icBrand'){render()}else paint()});
+qs.addEventListener('change',e=>{read();if(e.target.name==='icBrand'||e.target.name==='cables'){render()}else paint()});
 document.getElementById('next').addEventListener('click',()=>{read();const m=check();if(m){document.getElementById('qerr').textContent=m;return}cur++;render();document.querySelector('.qbox').scrollIntoView({block:'start'})});
 document.getElementById('back').addEventListener('click',()=>{read();if(cur>0)cur--;render()});
 const setVat=v=>{S.vat=v;document.getElementById('exv').setAttribute('aria-pressed',String(!v));document.getElementById('incv').setAttribute('aria-pressed',String(v));paint()};
@@ -760,7 +770,7 @@ const send=(via,subject,body)=>{const url=via==='wa'?waUrl(subject+'\n\n'+body):
 const val=id=>document.getElementById(id).value.trim();
 function sendQuote(e){e.preventDefault();const via=e.submitter&&e.submitter.dataset.via||'email';
  const err=document.getElementById('q-err');if(!val('q-name')||!val('q-tel')){err.textContent='Add your name and phone number so we can call you.';return}
- const c=calc();const lines=c.L.map(([t,l,h])=>`- ${t}: ${l===h?gbp(l):gbp(l)+'–'+gbp(h)}`).join('\n');
+ const c=calc();const lines=c.L.map(([t,l,h])=>`- ${t}: ${l===h?gbp(l):gbp(l)+'–'+gbp(h)}`).join('\n')+(c.cabNote?'\n- '+c.cabNote:'');
  const body=`Name: ${val('q-name')}\nPhone: ${val('q-tel')}\nEmail: ${val('q-email')||'-'}\nPostcode: ${val('q-pc')||'-'}\nProperty: ${S.ptype}\nCables ready: ${S.cables}\n\nEstimate (ex VAT): ${c.custom?'Personal quote needed':gbp(c.lo)+' – '+gbp(c.hi)}\n${lines}\n\nNotes: ${val('q-msg')||'-'}`;
  err.textContent='';send(via,'Website price request: '+S.svc.join(', '),body);}
 document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();const via=e.submitter&&e.submitter.dataset.via||'email';const err=document.getElementById('c-err');
